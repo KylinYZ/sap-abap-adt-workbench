@@ -1,0 +1,6 @@
+interface:
+  display_name: "SAP Business Data Diagnosis"
+  short_description: "Trace SAP records and table relationships read-only"
+  default_prompt: "Use $sap-business-data-diagnosis to trace this business key without changing SAP data or source."
+policy:
+  allow_implicit_invocation: true

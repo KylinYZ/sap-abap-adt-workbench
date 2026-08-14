@@ -1,0 +1,6 @@
+interface:
+  display_name: "SAP ABAP Development"
+  short_description: "Guarded ABAP source, DDIC, package, RAP, and debug workflows"
+  default_prompt: "Use $sap-abap-development to analyze this ABAP task and use only the guarded DEV workflow appropriate to the requested change."
+policy:
+  allow_implicit_invocation: true

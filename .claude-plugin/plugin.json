@@ -1,0 +1,16 @@
+{
+  "name": "sap-abap-adt-workbench",
+  "description": "Three governed SAP ABAP skills for development, business-data diagnosis, and read-only operations diagnosis through an embedded-client ABAP ADT MCP.",
+  "version": "0.2.0",
+  "author": {
+    "name": "KylinYZ"
+  },
+  "license": "GPL-3.0",
+  "keywords": [
+    "abap",
+    "adt",
+    "debugging",
+    "diagnosis",
+    "sap"
+  ]
+}

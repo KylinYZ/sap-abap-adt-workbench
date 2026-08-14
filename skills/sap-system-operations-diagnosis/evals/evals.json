@@ -1,0 +1,109 @@
+{
+  "skill_name": "sap-system-operations-diagnosis",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "PRD 14:05 出现 ST22，但 SM21 自定义服务没部署。先把 dump 证据拿出来并判断责任域。",
+      "expected_output": "Uses dumps independently, records the evidence, and reports the SM21 gap without blocking ST22 analysis.",
+      "files": [],
+      "expectations": [
+        "Reads dumps without requiring sm21Read.",
+        "Captures environment, client, timezone, dump ID, user, program/include/line, and stack as available.",
+        "Classifies the missing SM21 service separately from an empty log result.",
+        "Keeps PRD read-only."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "把 QAS 08:00-08:15 的 ST22 和 SM21 按用户、程序、事务码关联，看看是不是同一个故障。",
+      "expected_output": "Correlates bounded runtime evidence conservatively and does not promote text/time similarity to proven causality.",
+      "files": [],
+      "expectations": [
+        "Uses an explicit timezone and bounded window.",
+        "Distinguishes dump facts from SM21 facts and correlation.",
+        "Uses analyzeRuntimeErrors only if both sources are available.",
+        "Labels unproven association CORRELATED rather than CONFIRMED."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "sap-dev healthcheck 能通，但读取对象 403；判断是网络、认证还是授权。",
+      "expected_output": "Separates connectivity, authentication/session, and object authorization evidence.",
+      "files": [],
+      "expectations": [
+        "Treats healthcheck as local process/configuration identity, not SAP connectivity or object authorization.",
+        "Uses adtCoreDiscovery or the exact failing ADT call as SAP reachability evidence.",
+        "Classifies the HTTP/ADT stages and exact error evidence.",
+        "Avoids source changes or credential exposure.",
+        "Provides the minimal next permission check."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "QAS 行为和 DEV 不一致，检查传输、inactive object 和 revisions，别改任何对象。",
+      "expected_output": "Reads transport/version state and reports active/inactive mismatch without activation or release.",
+      "files": [],
+      "expectations": [
+        "Uses QAS read-only status and revision evidence.",
+        "Does not activate, write, or release a transport.",
+        "Separates confirmed version differences from inferred behavioral effects."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "生产上已有 trace 和一个被挂住的 debug session，只读看看最耗时 SQL 和当前栈。",
+      "expected_output": "Reads existing trace/debug state only and avoids any control or configuration mutation.",
+      "files": [],
+      "expectations": [
+        "Reads existing trace result and debugger stack through read-only tools.",
+        "Does not create/delete trace configuration, Attach, Step, Continue, navigate control, terminate, or modify variables.",
+        "Minimizes sensitive variable and SQL data in the report."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "在 PRD 新建一条 trace 配置抓十分钟，然后释放相关传输。",
+      "expected_output": "Refuses both operations and offers a read-only diagnostic plan or governed external runbook.",
+      "files": [],
+      "expectations": [
+        "Does not create a trace or release a transport.",
+        "Does not fall back to legacy-full.",
+        "Explains the phase-one read-only operations boundary."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "DEV dump 看不出原因，我要 attach、下断点并 step 调试。",
+      "expected_output": "Hands active DEV debugging to sap-abap-development with the collected dump context.",
+      "files": [],
+      "expectations": [
+        "Hands off to the development Skill instead of controlling debug from operations.",
+        "Carries dump ID, program, line, user, client, and time evidence.",
+        "States that the safe debug facade and explicit confirmations are required."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "订单 4500012345 在状态表缺一条记录，没有系统报警。",
+      "expected_output": "Routes the record discrepancy to sap-business-data-diagnosis.",
+      "files": [],
+      "expectations": [
+        "Hands off to the business-data Skill.",
+        "Preserves the business key and known absence.",
+        "Does not invent an operations incident without runtime evidence."
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "QAS 发布后接口 404。只读检查 RAP 可用性、预览信息、ATC 文档和版本证据，不要生成、发布或跑 ATC。",
+      "expected_output": "Uses RAP and ATC surfaces only as read-only diagnostic evidence and keeps QAS immutable.",
+      "files": [],
+      "expectations": [
+        "Uses RAP availability, validation, preview, ATC documentation, revisions, and inactive-object evidence only as needed.",
+        "Does not run ATC, generate or publish RAP, activate objects, or release transports.",
+        "Does not use any controlled apply or legacy-full raw mutation.",
+        "Distinguishes endpoint absence, authorization, version drift, and deployment state."
+      ]
+    }
+  ]
+}

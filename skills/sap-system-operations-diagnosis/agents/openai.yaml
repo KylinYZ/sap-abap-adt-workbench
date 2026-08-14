@@ -1,0 +1,6 @@
+interface:
+  display_name: "SAP System Operations Diagnosis"
+  short_description: "Diagnose SAP runtime and operations evidence read-only"
+  default_prompt: "Use $sap-system-operations-diagnosis to triage this SAP incident without changing system state."
+policy:
+  allow_implicit_invocation: true

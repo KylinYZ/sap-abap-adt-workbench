@@ -1,0 +1,23 @@
+[
+  {"query":"PRD 订单 4500012345 的头、行项目和状态为什么对不上？","should_trigger":true},
+  {"query":"requestId RQ-20260814-007 成功但没有库存凭证，查数据链断点。","should_trigger":true},
+  {"query":"按外部订单号查不到记录，不知道它在哪张 Z 表。","should_trigger":true},
+  {"query":"物料 MAT-100 的库存数量不对，按工厂、库位和批次核对。","should_trigger":true},
+  {"query":"销售订单有头没行，确认是客户端、转换格式还是关联键问题。","should_trigger":true},
+  {"query":"接口日志有接收记录，但业务状态一直停在 NEW，沿表关系排查。","should_trigger":true},
+  {"query":"这张配置表同一业务键出现两条有效记录，查重复来源。","should_trigger":true},
+  {"query":"交货单存在但会计凭证缺失，列出必要字段和只读查询顺序。","should_trigger":true},
+  {"query":"主数据在 DEV 和 QAS 值不一致，只比较记录，不改。","should_trigger":true},
+  {"query":"查表结果为空，帮我判断能否证明请求从未进入 SAP。","should_trigger":true},
+  {"query":"RAP 元数据显示订单模型，但我要确认 PRD 具体订单记录是否存在。","should_trigger":true},
+  {"query":"这段 ABAP table expression 抛 CX_SY_ITAB_LINE_NOT_FOUND，修源码。","should_trigger":false},
+  {"query":"给 ZCL_SD_SYNC 补 ABAP Unit 测试。","should_trigger":false},
+  {"query":"DEV Attach 到指定 debuggee 并 stepInto。","should_trigger":false},
+  {"query":"MCP healthcheck 正常但 adtCoreDiscovery 403，判断权限。","should_trigger":false},
+  {"query":"昨晚 ST22 和 SM21 是否属于同一个运行故障？","should_trigger":false},
+  {"query":"QAS inactive object 是否漏传，检查 revision 和 transport。","should_trigger":false},
+  {"query":"现有 SAT trace 中最慢的 SQL 是什么？","should_trigger":false},
+  {"query":"这个 CDS view 在 7.50 上语法是否兼容？","should_trigger":false},
+  {"query":"ADT 登录总是 401，检查认证、client 和服务发现。","should_trigger":false},
+  {"query":"批作业产生 dump，先确定系统、代码还是基础设施责任域。","should_trigger":false}
+]

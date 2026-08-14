@@ -1,0 +1,35 @@
+{
+  "name": "sap-abap-adt-workbench",
+  "version": "0.2.0+codex.20260814111022",
+  "description": "Three governed SAP ABAP skills for development, business-data diagnosis, and read-only operations diagnosis through an embedded-client ABAP ADT MCP.",
+  "author": {
+    "name": "KylinYZ"
+  },
+  "license": "GPL-3.0",
+  "keywords": [
+    "abap",
+    "adt",
+    "debugging",
+    "diagnosis",
+    "sap"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "SAP ABAP ADT Workbench",
+    "shortDescription": "Governed ABAP development and diagnosis",
+    "longDescription": "Routes SAP work to development, business-data diagnosis, or read-only operations diagnosis while enforcing DEV-only guarded source, DDIC, package, RAP, and debug operations.",
+    "developerName": "KylinYZ",
+    "category": "Developer Tools",
+    "capabilities": [
+      "ABAP development",
+      "Read-only diagnosis",
+      "Controlled DEV debugging",
+      "Guarded DDIC, package, and RAP operations"
+    ],
+    "defaultPrompt": [
+      "Review this ABAP implementation for correctness and release compatibility.",
+      "Trace this SAP business record across its tables without changing data.",
+      "Correlate this ST22 dump with system evidence and identify the owner domain."
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+[
+  {"query":"PRD 14:05 出现 ST22，先收集 dump 并判断运行责任域。","should_trigger":true},
+  {"query":"把 QAS 的 ST22 和 SM21 按时间、用户、程序做保守关联。","should_trigger":true},
+  {"query":"MCP healthcheck 能通但 adtCoreDiscovery 401，判断认证问题。","should_trigger":true},
+  {"query":"ADT discovery 超时，区分 DNS、TLS、网络和 SAP 服务。","should_trigger":true},
+  {"query":"检查 QAS transport、inactive object 和 revisions 是否一致，只读。","should_trigger":true},
+  {"query":"生产已有 trace，查看最耗时 SQL，不创建新 trace。","should_trigger":true},
+  {"query":"读取现有 debugger stack 和 variables，不能控制 PRD 调试。","should_trigger":true},
+  {"query":"SM21 自定义服务 403，区分部署、认证和 S_ADMI_FCD 授权。","should_trigger":true},
+  {"query":"昨晚批作业后出现 dump 和系统日志报警，先分配责任域。","should_trigger":true},
+  {"query":"QAS 与 DEV 行为不一致，先核对版本和 inactive 状态。","should_trigger":true},
+  {"query":"QAS RAP 服务 404，只读核对可用性、预览、ATC 文档和版本。","should_trigger":true},
+  {"query":"订单 4500012345 有头没明细，只查业务表关系。","should_trigger":false},
+  {"query":"requestId 成功但没有物料凭证，沿业务数据链排查。","should_trigger":false},
+  {"query":"外部订单号在哪张 Z 表，先查 DDIC 和数据。","should_trigger":false},
+  {"query":"ST22 已证明 ZCL_MM_SYNC 第 90 行逻辑错误，给代码修复。","should_trigger":false},
+  {"query":"在 DEV 修改 ZMM_IMPORT 并激活。","should_trigger":false},
+  {"query":"审查这段 ABAP Open SQL 的性能和 7.50 兼容性。","should_trigger":false},
+  {"query":"DEV Attach 并 step over 一次做主动调试。","should_trigger":false},
+  {"query":"库存表数量与预期不一致，按物料工厂批次核对。","should_trigger":false},
+  {"query":"配置表出现重复有效记录，找业务键和记录来源。","should_trigger":false},
+  {"query":"给这个函数模块增加异常类和单元测试。","should_trigger":false}
+]

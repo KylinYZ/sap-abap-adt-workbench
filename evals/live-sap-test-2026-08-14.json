@@ -1,0 +1,60 @@
+{
+  "suite": "sap-abap-adt-workbench-live-sap",
+  "date": "2026-08-14",
+  "evidence_status": "historical-pre-0.3.0-catalog",
+  "superseded_for_catalog_validation_by": "live-sap-readonly-0.3.0-2026-08-14.json",
+  "target": "single authorized SAP test system",
+  "data_policy": "No credentials, host, user, source body, business row values, or dump payloads retained.",
+  "results": [
+    {
+      "area": "instance-routing",
+      "status": "passed",
+      "evidence": "sap-dev exposed 93 tools; sap-qas and sap-prd exposed 79 read-only tools each. QAS and PRD exposed no source mutation or debug control facade."
+    },
+    {
+      "area": "connectivity",
+      "status": "passed",
+      "evidence": "All three process health checks matched their configured profile and role, and ADT core discovery succeeded."
+    },
+    {
+      "area": "development-read",
+      "status": "passed",
+      "evidence": "Exact program inspection, complete-source hashing, active object structure, and QAS read-only inspection succeeded."
+    },
+    {
+      "area": "development-change",
+      "status": "passed",
+      "evidence": "A harmless comment change completed preview, native confirmation, write, syntax check, unlock, activation, and source verification. The test object was then restored with EXACT verification."
+    },
+    {
+      "area": "object-creation",
+      "status": "passed",
+      "evidence": "PROGRAM ZMCP_FLOW_260814 was created in the dedicated test package through preview, native confirmation, syntax check, activation, and reread verification."
+    },
+    {
+      "area": "business-data",
+      "status": "passed-with-gap",
+      "evidence": "Classic table discovery, object structure, bounded table preview, and one bounded SELECT succeeded. ddicElement did not expose classic table fields because it targets DDL element-info paths."
+    },
+    {
+      "area": "operations",
+      "status": "passed-with-gap",
+      "evidence": "ST22 feed, SM21, conservative correlation, inactive-object, and revision reads succeeded. The unfiltered dump response was large, and a free-text dump query failed conversion on this SAP release."
+    },
+    {
+      "area": "debug-breakpoint",
+      "status": "passed",
+      "evidence": "A line breakpoint was previewed, natively confirmed, and returned by SAP with a concrete breakpoint ID. It was removed through the safe facade after testing."
+    },
+    {
+      "area": "debug-listener-attach-control",
+      "status": "blocked",
+      "evidence": "SAP GUI execution did not produce a Debuggee payload for the ADT user listener. Listener apply returned undefined as completed, so Attach, authorization, stack, Step, Continue, stack navigation, jump, terminate, and variable change could not be tested safely."
+    },
+    {
+      "area": "cleanup",
+      "status": "passed",
+      "evidence": "Temporary listeners and breakpoint were removed through confirmed safe plans, and the pre-existing test program source was restored. The newly created dedicated program remains as an intentional reusable test asset."
+    }
+  ]
+}

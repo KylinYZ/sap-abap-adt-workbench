@@ -1,0 +1,46 @@
+{
+  "suite": "sap-abap-adt-workbench-mcp-0.3.0-readonly-acceptance",
+  "date": "2026-08-14",
+  "target": "single authorized SAP test system behind role-separated child processes",
+  "mcp_source_version": "0.3.0",
+  "mcp_source_commit": "f7717fa7ec4dcf25610bedf87926ebdad3b98dd4",
+  "data_policy": "No credentials, host, user, source body, table row values, or dump payloads retained.",
+  "mutation_policy": "No SAP mutation was requested or executed.",
+  "results": [
+    {
+      "area": "static-contract",
+      "status": "passed",
+      "evidence": "Version 0.3.0, 145 embedded client callables, 21 added raw tools, 91 approved read-only raw tools, six raw advanced writes, six controlled advanced tools, and profile counts 7/114/94/157 matched source contracts."
+    },
+    {
+      "area": "direct-dev-catalog",
+      "status": "passed",
+      "evidence": "A fresh source-built child process exposed 114 development tools, all 15 added read tools and six controlled advanced tools, while hiding all six raw advanced mutation tools."
+    },
+    {
+      "area": "direct-qas-prd-catalog",
+      "status": "passed",
+      "evidence": "Fresh source-built QAS and PRD child processes exposed 94 tools each, included the added read tools, and exposed no mutation tools."
+    },
+    {
+      "area": "new-read-surface",
+      "status": "passed-with-compatibility-result",
+      "evidence": "objectEnhancements read succeeded for the dedicated test program in DEV, QAS, and PRD role processes. rapGenIsAvailable succeeded and returned false, so RAP generation is unavailable on this target."
+    },
+    {
+      "area": "existing-readonly-smoke",
+      "status": "passed",
+      "evidence": "Nine checks passed for argument hard limits, search/query defaults, SAP lookahead behavior, source cache hit and LRU eviction, response byte limiting, and single-process queue behavior."
+    },
+    {
+      "area": "codex-loaded-instance-pickup",
+      "status": "not-current",
+      "evidence": "The active Codex session still exposed the prior 93/79/79 catalogs with no new 0.3.0 tools. Its discovery/objectTypes calls returned HTTP 400. This does not invalidate the fresh 0.3.0 child-process run, but app process restart and pickup remain unverified."
+    },
+    {
+      "area": "advanced-mutations",
+      "status": "not-run",
+      "evidence": "DDIC, package, RAP generation/publication, source, and debug writes were outside this read-only acceptance and require fresh operation-specific authorization."
+    }
+  ]
+}
