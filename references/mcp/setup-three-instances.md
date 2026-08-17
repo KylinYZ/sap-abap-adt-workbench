@@ -1,130 +1,128 @@
-# Three-instance setup
+# Task-focused SAP instance setup
 
-The plugin does not ship `.mcp.json` because executable paths and credentials are installation-specific. Configure three independent server processes and set a distinct absolute `SAP_MCP_ENV_FILE` in each process environment. The variable selects the dotenv file before it is loaded, so do not define it inside the selected file.
+The plugin targets three SAP environments, but an MCP process has one fixed `SAP_MCP_TOOL_PROFILE`. To preserve task-focused catalogs, configure seven process aliases:
 
-Use the reviewed MCP source baseline. Version `0.3.0` is source-built and not assumed to be available from npm or the MCP Registry:
+| Skill | DEV | QAS | PRD |
+| --- | --- | --- | --- |
+| Development | `sap-dev` / `development-workbench` | handoff only | handoff only |
+| Business data | `sap-dev-business` / `business-readonly` | `sap-qas-business` / `business-readonly` | `sap-prd-business` / `business-readonly` |
+| Operations | `sap-dev-ops` / `operations-readonly` | `sap-qas-ops` / `operations-readonly` | `sap-prd-ops` / `operations-readonly` |
+
+Do not reuse one process and try to change its profile during a Skill run. The catalog is selected at process startup, and hidden tools remain rejected by dispatch.
+
+The plugin does not ship `.mcp.json` because executable paths and credentials are installation-specific. Set a distinct absolute `SAP_MCP_ENV_FILE` for each process. That variable selects the dotenv file before loading, so do not define it inside the selected file.
+
+## Source baseline
+
+Use the reviewed source-built MCP `0.4.0`. It is not assumed to be published to npm or the MCP Registry.
 
 ```powershell
-git clone https://github.com/KylinYZ/mcp-abap-adt.git
-Set-Location mcp-abap-adt
-git rev-parse HEAD
+Set-Location D:\path\to\mcp-abap-abap-adt-api
 npm install
+npm run check:adt-imports
 npm test -- --runInBand
 npm run build
+node D:\path\to\sap-abap-adt-workbench\scripts\validate-mcp-contract.mjs .
 ```
 
-The reviewed commit is `f7717fa7ec4dcf25610bedf87926ebdad3b98dd4`, whose `package.json` version is `0.3.0`. Stop if the checkout does not contain the reviewed `0.3.0` contract; after a public `v0.3.0` tag exists, prefer that tag and rerun the plugin contract validator rather than trusting the tag name alone.
+Stop if `package.json`, `server.json`, the built server metadata, or Workbench validation does not match `0.4.0`.
 
-## Environment templates
+## Environment files
 
-Use placeholders and keep real credentials out of version control.
+Use placeholders and keep real credentials outside version control. Create one file per alias, even when aliases for the same SAP environment use the same credential source.
 
 ```dotenv
-# DEV: guarded source/object, DDIC/package/RAP, and controlled debug are available.
+# sap-dev.env: governed development, debug control, and quality checks.
 SAP_URL=https://dev.example.invalid:44300
 SAP_USER=DEV_USER
 SAP_PASSWORD=SECRET_FROM_LOCAL_STORE
 SAP_CLIENT=100
 SAP_LANGUAGE=EN
-SAP_MCP_TOOL_PROFILE=development
+SAP_MCP_TOOL_PROFILE=development-workbench
 SAP_MCP_SYSTEM_ROLE=DEV
 SAP_MCP_ALLOWED_HOSTS=dev.example.invalid
 SAP_MCP_ALLOWED_CLIENTS=100
 SAP_MCP_ALLOWED_NAMESPACES=Z,Y
-SAP_MCP_ALLOWED_DEBUG_USERS=DEV_USER,SECOND_DEV_USER
-SAP_MCP_DEBUG_AUTH_TTL_SECONDS=900
+SAP_MCP_ALLOWED_DEBUG_USERS=DEV_USER
 SAP_MCP_AUDIT_PATH=D:\sap-mcp-audit\dev
 SAP_MCP_ALLOW_TEXT_CONFIRMATION=false
 SAP_MCP_MAX_CONCURRENT_TOOLS=1
 ```
 
+For each business alias, use the target environment's URL, credential, client, role, and allow-lists with:
+
 ```dotenv
-# QAS: source, data, logs, and existing debugger state are read-only.
-SAP_URL=https://qas.example.invalid:44300
-SAP_USER=QAS_READ_USER
-SAP_PASSWORD=SECRET_FROM_LOCAL_STORE
-SAP_CLIENT=200
-SAP_LANGUAGE=EN
-SAP_MCP_TOOL_PROFILE=diagnostic-readonly
-SAP_MCP_SYSTEM_ROLE=QAS
-SAP_MCP_ALLOWED_HOSTS=qas.example.invalid
-SAP_MCP_ALLOWED_CLIENTS=200
-SAP_MCP_ALLOWED_NAMESPACES=Z,Y
+SAP_MCP_TOOL_PROFILE=business-readonly
+SAP_MCP_SYSTEM_ROLE=DEV_OR_QAS_OR_PRD
 SAP_MCP_ALLOW_TEXT_CONFIRMATION=false
 SAP_MCP_MAX_CONCURRENT_TOOLS=1
 ```
 
+For each operations alias, use the same target-specific fields with:
+
 ```dotenv
-# PRD: source, data, logs, and existing debugger state are read-only.
-SAP_URL=https://prd.example.invalid:44300
-SAP_USER=PRD_READ_USER
-SAP_PASSWORD=SECRET_FROM_LOCAL_STORE
-SAP_CLIENT=300
-SAP_LANGUAGE=EN
-SAP_MCP_TOOL_PROFILE=diagnostic-readonly
-SAP_MCP_SYSTEM_ROLE=PRD
-SAP_MCP_ALLOWED_HOSTS=prd.example.invalid
-SAP_MCP_ALLOWED_CLIENTS=300
-SAP_MCP_ALLOWED_NAMESPACES=Z,Y
+SAP_MCP_TOOL_PROFILE=operations-readonly
+SAP_MCP_SYSTEM_ROLE=DEV_OR_QAS_OR_PRD
 SAP_MCP_ALLOW_TEXT_CONFIRMATION=false
 SAP_MCP_MAX_CONCURRENT_TOOLS=1
 ```
 
-`SAP_MCP_ALLOWED_DEBUG_USERS` accepts multiple comma-separated users. When omitted in DEV, only `SAP_USER` is allowed. Never configure it in QAS or PRD as a way to enable control; those roles remain blocked server-side.
+Never configure a QAS/PRD role as `DEV`. Missing and unknown roles are also server-filtered to local/read-only operations.
 
-## Codex TOML template
+## Codex TOML pattern
 
 ```toml
-# Each process selects one explicit environment file; changing only the working directory is insufficient.
 [mcp_servers.sap-dev]
 enabled = true
 startup_timeout_sec = 120
 command = 'C:\path\to\node.exe'
-args = ['C:\path\to\mcp-abap-abap-adt-api\dist\index.js']
+args = ['D:\path\to\mcp-abap-abap-adt-api\dist\index.js']
 
 [mcp_servers.sap-dev.env]
 SAP_MCP_ENV_FILE = 'D:\sap-mcp-config\sap-dev.env'
 
-[mcp_servers.sap-qas]
+[mcp_servers.sap-prd-business]
 enabled = true
 startup_timeout_sec = 120
 command = 'C:\path\to\node.exe'
-args = ['C:\path\to\mcp-abap-abap-adt-api\dist\index.js']
+args = ['D:\path\to\mcp-abap-abap-adt-api\dist\index.js']
 
-[mcp_servers.sap-qas.env]
-SAP_MCP_ENV_FILE = 'D:\sap-mcp-config\sap-qas.env'
+[mcp_servers.sap-prd-business.env]
+SAP_MCP_ENV_FILE = 'D:\sap-mcp-config\sap-prd-business.env'
 
-[mcp_servers.sap-prd]
+[mcp_servers.sap-prd-ops]
 enabled = true
 startup_timeout_sec = 120
 command = 'C:\path\to\node.exe'
-args = ['C:\path\to\mcp-abap-abap-adt-api\dist\index.js']
+args = ['D:\path\to\mcp-abap-abap-adt-api\dist\index.js']
 
-[mcp_servers.sap-prd.env]
-SAP_MCP_ENV_FILE = 'D:\sap-mcp-config\sap-prd.env'
+[mcp_servers.sap-prd-ops.env]
+SAP_MCP_ENV_FILE = 'D:\sap-mcp-config\sap-prd-ops.env'
 ```
 
-## Generic JSONC template
+Repeat the business and operations blocks for DEV and QAS. The omitted blocks differ only in alias and environment-file path.
 
-This is JSONC for documentation, not a directly executable plugin file.
+## Generic JSONC pattern
+
+This is documentation JSONC, not a directly executable plugin file.
 
 ```jsonc
 {
   "mcpServers": {
     "sap-dev": {
       "command": "C:\\path\\to\\node.exe",
-      "args": ["C:\\path\\to\\mcp-abap-abap-adt-api\\dist\\index.js"],
+      "args": ["D:\\path\\to\\mcp-abap-abap-adt-api\\dist\\index.js"],
       "env": { "SAP_MCP_ENV_FILE": "D:\\sap-mcp-config\\sap-dev.env" }
     },
-    "sap-qas": {
+    "sap-qas-business": {
       "command": "C:\\path\\to\\node.exe",
-      "args": ["C:\\path\\to\\mcp-abap-abap-adt-api\\dist\\index.js"],
-      "env": { "SAP_MCP_ENV_FILE": "D:\\sap-mcp-config\\sap-qas.env" }
+      "args": ["D:\\path\\to\\mcp-abap-abap-adt-api\\dist\\index.js"],
+      "env": { "SAP_MCP_ENV_FILE": "D:\\sap-mcp-config\\sap-qas-business.env" }
     },
-    "sap-prd": {
+    "sap-qas-ops": {
       "command": "C:\\path\\to\\node.exe",
-      "args": ["C:\\path\\to\\mcp-abap-abap-adt-api\\dist\\index.js"],
-      "env": { "SAP_MCP_ENV_FILE": "D:\\sap-mcp-config\\sap-prd.env" }
+      "args": ["D:\\path\\to\\mcp-abap-abap-adt-api\\dist\\index.js"],
+      "env": { "SAP_MCP_ENV_FILE": "D:\\sap-mcp-config\\sap-qas-ops.env" }
     }
   }
 }
@@ -132,12 +130,11 @@ This is JSONC for documentation, not a directly executable plugin file.
 
 ## Preflight
 
-1. Build the MCP locally and use the absolute `dist/index.js` path.
-2. Restart the MCP client after source, build, `.env`, or client configuration changes.
-3. Check DEV source-baseline counts: `safe=7`, `development=114`, `diagnostic-readonly=94`, `legacy-full=157`.
-4. Confirm DEV `development` exposes safe debug and six controlled advanced tools; QAS/PRD must expose only local/read-only tools regardless of profile.
-5. Call `healthcheck` and compare its configured host, client, profile, and role with the requested instance. This checks only the local process configuration.
-6. Call the read-only `adtCoreDiscovery` tool to verify SAP authentication and ADT reachability before any other SAP work.
-7. Treat unavailable DDIC, package, ATC, or RAP endpoints as a target-system compatibility result, not proof that MCP behavior succeeded.
+1. Build the MCP and use an absolute `dist/index.js` path.
+2. Restart the MCP client after source, build, environment, manifest, or client configuration changes.
+3. Run the dynamic Workbench validator. It starts 35 isolated runtime sessions and checks schemas, annotations, operation classes, role filtering, and direct dispatch rejection.
+4. Call `healthcheck` and compare configured host, client, profile, and role. This is local process identity only.
+5. Call `inspectSapSystem` to collect independent ADT discovery, feed, and object-type capability evidence. Partial success is valid evidence; do not infer a system release when SAP did not return one.
+6. Treat unavailable DDIC, ST22, SM21, ATC, ABAP Unit, or RAP endpoints as target-system evidence, not proof that execution succeeded.
 
-The configuration template is not evidence that connectivity, permissions, or real SAP operations work.
+Configuration and fake-runtime validation do not prove live SAP permissions, endpoint support, ATC/ABAP Unit execution, or writes.

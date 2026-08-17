@@ -1,6 +1,6 @@
 # Controlled DDIC, package, and RAP workflows
 
-Use these workflows only on `sap-dev` with profile `development`, role `DEV`, an explicit user request for the concrete mutation, and the required package/namespace/transport scope. QAS/PRD remain read-only. Never fall back to raw `legacy-full` setters, execute, generate, or publish tools.
+Use these workflows only on `sap-dev` with profile `development-workbench`, role `DEV`, an explicit user request for the concrete mutation, and the required package/namespace/transport scope. QAS/PRD remain read-only. Never fall back to raw `legacy-full` setters, execute, generate, or publish tools.
 
 ## Shared sequence
 
@@ -38,6 +38,6 @@ RAP endpoint absence, unsupported generator IDs, validation differences, or perm
 
 ## Source and verification
 
-- Source category: MCP `0.3.0` controlled advanced handlers, operation policy, and workflow tests.
+- Source category: MCP `0.4.0` controlled advanced handlers, operation policy, and workflow tests.
 - Adaptation: condensed server behavior into Skill-level routing and evidence rules.
 - Verification: fake-client state-machine coverage and static contract validation; real SAP DDIC/package/RAP writes remain unverified until separately authorized.

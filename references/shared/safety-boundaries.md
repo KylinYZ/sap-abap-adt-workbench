@@ -10,6 +10,7 @@
 | Create/delete listeners, set/delete breakpoints, Attach, save debug settings | Safe debug facade with explicit user instruction and native confirmation | Forbidden | Forbidden |
 | Step, Continue, run to line, or switch stack frame | One explicit command per call within valid DEV authorization | Forbidden | Forbidden |
 | Jump line, terminate debuggee, modify variable | Separate DEV plan and native confirmation for each action | Forbidden | Forbidden |
+| Run ATC or ABAP Unit | `development-workbench` quality plan and one native confirmation | Forbidden | Forbidden |
 | Modify business data, release transports, change configuration, create traces | Forbidden | Forbidden | Forbidden |
 
 Business-data diagnosis and operations diagnosis remain read-only in every environment. They may propose a repair or runbook but never execute it.
@@ -31,6 +32,7 @@ Business-data diagnosis and operations diagnosis remain read-only in every envir
 - Do not use raw `legacy-full` mutation tools as a workaround.
 - For advanced operations, submit only `operationPlanId` to apply and require the single native form confirmation; text confirmation fallback is not allowed.
 - Do not auto-reverse package migration, delete partial RAP generation, or unpublish a service after uncertainty.
+- Do not replay ATC or ABAP Unit after `UNKNOWN_OUTCOME`; read plan status and target evidence only.
 
 ## Sensitive data
 

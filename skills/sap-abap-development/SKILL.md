@@ -31,8 +31,8 @@ Read only the ABAP and MCP topic files needed for the request. Use the map below
 
 ### Live read-only diagnosis
 
-1. Ask for `sap-dev`, `sap-qas`, or `sap-prd` when the environment is missing.
-2. Start with object inspection, structure elements, type hierarchy, enhancements, references, source, and relevant dumps.
+1. Use only `sap-dev` with profile `development-workbench`. Ask for an operations or business-data handoff when the required evidence exists only in QAS/PRD; do not switch this Skill to another instance.
+2. Start with object inspection, structure elements, type hierarchy, enhancements, references, and source. Use `getAbapMemberSource` for a focused class member or function module, but use `inspectAbapObject` and complete source for every write baseline.
 3. Add DDIC properties/text, ATC documentation, package preview, RAP availability/validation/preview, bounded data, SM21, inactive-object, revision, or existing debug-state reads only for a concrete hypothesis.
 4. Separate dump symptom, failing source branch, triggering input/state, and root cause.
 5. Mark conclusions with the shared evidence level.
@@ -45,7 +45,7 @@ Read `../../references/mcp/safe-source-workflow.md` completely. Then:
 
 Enter this workflow only when the user explicitly asks to apply, create, or change a source object in DEV. Review, diagnosis, explanation, and requests for a proposal or diff authorize only read-only inspection and a proposed change.
 
-1. Confirm the explicit apply/create/change request, `sap-dev`, profile `development`, role `DEV`, object, package/namespace, and transport scope.
+1. Confirm the explicit apply/create/change request, `sap-dev`, profile `development-workbench`, role `DEV`, object, package/namespace, and transport scope.
 2. Read the complete active source.
 3. Make the smallest complete-source change.
 4. Preview and review the full diff and syntax result.
@@ -66,6 +66,18 @@ Read `../../references/mcp/safe-advanced-workflows.md` completely. Enter an appl
 - Never fall back to `setDomainProperties`, `setDataElementProperties`, `setTextElements`, `changePackageExecute`, `rapGenGenerate`, or `rapGenPublishService` from `legacy-full`.
 
 QAS/PRD may use the new read, validation, and preview evidence when available, but may not call any controlled apply or raw mutation tool.
+
+### DEV controlled quality checks
+
+Use `previewQualityCheck`, `runQualityCheck`, and `getQualityCheckStatus` only on `sap-dev` with profile `development-workbench` after the user explicitly asks to run ABAP Unit or ATC.
+
+- Preview 1–20 exact objects first. Preview resolves scope and creates a short-lived plan; it does not run the check.
+- For ATC, require an explicit variant. If preview reports the configured default because no variant was supplied, show it as evidence and ask the user to choose; the server never chooses automatically.
+- Call `runQualityCheck` with only `qualityPlanId`. The server opens one native confirmation that includes scope, variant, load, and possible test-code side effects; text confirmation is unavailable.
+- Revalidate source and plan context immediately before the one underlying ADT request.
+- If the result is `UNKNOWN_OUTCOME`, use only `getQualityCheckStatus` and read-only SAP evidence. Never replay the run automatically.
+
+Quality runs are not part of ordinary review or diagnosis. QAS/PRD, missing/unknown roles, and every other profile remain read-only.
 
 ### DEV controlled debugging
 
@@ -93,6 +105,7 @@ QAS/PRD may inspect an existing listener, stack, or variables but may not create
 - Authorization/security: `../../references/abap/authorization-and-security.md`
 - Interfaces/jobs/logging: `../../references/abap/interfaces-jobs-and-observability.md`
 - Unit/ATC/release: `../../references/abap/testing-atc-and-release.md`
+- Controlled Unit/ATC execution: `../../references/mcp/profile-capabilities.md`
 - Controlled DDIC/package/RAP: `../../references/mcp/safe-advanced-workflows.md`
 
 ## Handoff

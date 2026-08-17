@@ -23,8 +23,8 @@ Read ABAP exception, LUW, security, interface/job, or release references only wh
 ## Workflow
 
 1. Ask for environment, client, timezone, incident window, user, transaction/program, request ID, and business key when missing.
-2. Confirm the selected instance/profile and run the smallest connectivity/status check.
-3. For runtime errors, read `dumps` first; ST22 must not depend on SM21.
+2. Use only `sap-dev-ops`, `sap-qas-ops`, or `sap-prd-ops`, each with profile `operations-readonly`. Start with `inspectSapSystem`; keep configured identity separate from each independently confirmed or failed SAP capability.
+3. For runtime errors, call `readRuntimeDumps` with an explicit offset-aware `from`/`to` window and bounded `limit`; ST22 must not depend on SM21 or fall back to unbounded `dumps`.
 4. Query `sm21Read` only when its service and authorization are available. If it fails, classify deployment, permission, input/time, communication, or empty-result causes separately.
 5. Use `analyzeRuntimeErrors` only when both data sources work, and keep its result at `CORRELATED` unless independent evidence proves causality.
 6. Inspect transports, inactive objects, revisions, ATC documentation, enhancement information, RAP availability/validation/preview, existing trace results, or existing debug state only when relevant to a named hypothesis. Infer lock, session, or background-job conditions only from named evidence sources and state when no direct query tool exists.
@@ -38,6 +38,8 @@ Read ABAP exception, LUW, security, interface/job, or release references only wh
 - Use `atcDocumentation` only to explain a named ATC finding; do not modify source or request an exemption from it.
 - Use RAP availability, validation, schema/content/UI config, and preview only as environment/compatibility evidence; do not generate or publish.
 - Hand off to `sap-business-data-diagnosis` when the dump is secondary and the remaining question is a concrete record/data chain.
+
+`readRuntimeDumps` returns bounded summary evidence: dump ID, author, categories, bounded text/type, and available published/updated timestamps plus feed counts/truncation. Do not claim transaction, source line, call stack, exception class, or full dump body unless another authorized evidence source actually returned it.
 
 ## Safety
 

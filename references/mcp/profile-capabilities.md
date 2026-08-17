@@ -1,71 +1,60 @@
 # MCP profile capabilities
 
-Baseline: source-built `https://github.com/KylinYZ/mcp-abap-adt.git`, source version `0.3.0`, reviewed commit `f7717fa7ec4dcf25610bedf87926ebdad3b98dd4`, inspected 2026-08-14. The MCP embeds the complete ADT client under `src/adt/`; it does not depend on an installed `abap-adt-api` package.
+Baseline: source-built MCP `0.4.0`, validated 2026-08-17 from the real built `dist/index.js`. The MCP embeds its ADT client and does not depend on an installed `abap-adt-api` package.
 
-The counts below are the DEV source baselines. System role takes precedence over profile: QAS, PRD, missing, and unknown roles receive only local/read-only tools, so their filtered counts are intentionally not fixed here.
+## Runtime catalogs
 
-| Profile | Count | Composition |
-| --- | ---: | --- |
-| `safe` | 7 | Seven high-level source/object tools |
-| `development` | 114 | 7 safe source/object + 8 safe debug + 2 runtime-log + 6 controlled advanced + 91 approved read-only ADT tools |
-| `diagnostic-readonly` | 94 | 1 guarded source-read + 2 runtime-log + 91 approved read-only ADT tools |
-| `legacy-full` | 157 | 7 safe + 2 runtime-log + 148 raw low-level tools |
+The values below are UTF-8 bytes for `JSON.stringify({ tools })` from a DEV `tools/list` response after canonical safety metadata is attached.
 
-## Embedded client additions
+| Profile | Tools | UTF-8 bytes | Purpose |
+| --- | ---: | ---: | --- |
+| `safe` | 7 | 5,305 | Guarded source/object workflow |
+| `development` | 118 | 74,838 | Backward-compatible broad development profile |
+| `diagnostic-readonly` | 98 | 54,835 | Backward-compatible broad diagnosis profile |
+| `legacy-full` | 161 | 97,004 | Expert low-level compatibility; raw writes exist only on DEV |
+| `development-workbench` | 81 | 59,894 | Development Skill, safe debug, controlled advanced work, quality workflow |
+| `business-readonly` | 17 | 8,553 | DDIC/schema and bounded business-data evidence |
+| `operations-readonly` | 40 | 26,446 | System capability, ST22/SM21, transports, revisions, existing runtime state |
 
-The 21 explicit raw additions are grouped as follows:
+QAS, PRD, missing, and unknown roles are filtered to local/read-only tools before listing and are rejected again at dispatch. The dynamic validator verifies all seven profiles across five role states; it does not infer role safety from source strings.
 
-- Object and code analysis: `objectStructureElements`, `typeHierarchy`, `objectEnhancements`.
-- DDIC and text: `getDomainProperties`, `setDomainProperties`, `getDataElementProperties`, `setDataElementProperties`, `getTextElements`, `setTextElements`.
-- ATC: `atcDocumentation`.
-- Package migration: `changePackagePreview`, `changePackageExecute`.
-- RAP Generator: `rapGenValidateInitial`, `rapGenGetSchema`, `rapGenGetContent`, `rapGenGetUiConfig`, `rapGenValidateContent`, `rapGenPreview`, `rapGenGenerate`, `rapGenIsAvailable`, `rapGenPublishService`.
+## High-level reads
 
-Fifteen read, validate, or preview tools are available in `development`, `diagnostic-readonly`, and `legacy-full`. Six raw writes are DEV `legacy-full` only: `setDomainProperties`, `setDataElementProperties`, `setTextElements`, `changePackageExecute`, `rapGenGenerate`, and `rapGenPublishService`.
+- `readRuntimeDumps`: requires an offset-aware bounded time range, accepts only supported filters, defaults to 20 and caps at 50 summaries, and never falls back to unbounded `dumps`.
+- `describeClassicTable`: generates a zero-row metadata query for one validated classic table name and fails if SAP returns business rows.
+- `inspectSapSystem`: independently captures ADT discovery, feed, and object-type capability as `CONFIRMED`, `UNAVAILABLE`, or `FAILED`; configured identity is not connection proof.
+- `getAbapMemberSource`: uses SAP-returned ranges for class members or the exact function-module source URI. The returned fragment and full-source hash are read evidence, not a write baseline.
 
-## Safe source/object tools
+## Controlled quality workflow
 
-- `inspectAbapObject`
-- `previewAbapChange`
-- `applyAbapChange`
-- `getAbapChangeStatus`
-- `previewAbapObjectCreation`
-- `applyAbapObjectCreation`
-- `getAbapObjectCreationStatus`
+`previewQualityCheck`, `runQualityCheck`, and `getQualityCheckStatus` exist only in DEV `development-workbench`.
 
-`diagnostic-readonly` includes only `inspectAbapObject` from this group.
+1. Preview resolves 1–20 exact objects and creates a short-lived plan without running ATC or ABAP Unit.
+2. ATC requires an explicit variant. Omission may return configured variant evidence, but the server does not choose it for execution.
+3. Run accepts only `qualityPlanId`, opens one native MCP form, rechecks source/context drift, and submits exactly one ADT request.
+4. Timeout or uncertain response becomes `UNKNOWN_OUTCOME`. Status may be read, but the server and Skill never replay automatically.
 
-## Controlled advanced tools
+ATC exemptions, contact changes, program execution, trace creation, transport release, and source mutation are outside this workflow.
 
-DEV `development` adds three guarded pairs:
+## Existing governed workflows
 
-- `previewDdicPropertyChange` / `applyDdicPropertyChange`
-- `previewPackageChange` / `applyPackageChange`
-- `previewRapOperation` / `applyRapOperation`
+- Seven safe source/object tools use complete-source preview, server-managed plans, native confirmation, drift checks, and verification.
+- Six controlled DDIC/package/RAP tools are available only in DEV `development` or `development-workbench`; raw setters/generation/publication remain DEV `legacy-full` only.
+- Eight safe debug tools are available only in DEV `development` and `development-workbench`. Listener, Attach, breakpoint, settings, jump/terminate, and variable changes keep their operation-specific plan/authorization boundaries.
 
-Preview performs no remote mutation and returns a server-managed `operationPlanId`. Apply accepts only that ID and requires native MCP form confirmation. The server rechecks role, target, transport, and drift; executes the write, migration, generation, or publication at most once; and performs read-only verification. Package and RAP flows do not auto-reverse. `UNKNOWN_OUTCOME` requires read-only state inspection before any new plan.
+The three Workbench Skills never fall back to raw `legacy-full` mutations.
 
-## Safe debug tools
+## Runtime metadata contract
 
-- `previewDebugOperation`
-- `applyDebugOperation`
-- `getDebugOperationStatus`
-- `authorizeDebugSession`
-- `executeDebugCommand`
-- `previewDebugVariableChange`
-- `applyDebugVariableChange`
-- `revokeDebugSession`
+Every listed tool publishes:
 
-These register only in `development`, and server policy additionally requires `SAP_MCP_SYSTEM_ROLE=DEV`, allowed host/client, writable audit path, and an allowed target SAP user.
+- an object input schema;
+- `readOnlyHint`, `destructiveHint`, `idempotentHint`, and `openWorldHint`;
+- runtime `operationClass` and `approvalRequired` metadata;
+- a policy operation class used for role filtering and dispatch authorization.
 
-## Shared diagnostic tools
-
-`development` and `diagnostic-readonly` expose approved read-only ADT tools including object discovery and structure elements, source and references, type hierarchy, enhancements, DDIC properties, text elements, `tableContents`, `runQuery`, dumps, existing debugger state, ATC metadata/documentation, trace results, revisions, package preview, RAP validation/preview, and `healthcheck`. `healthcheck` is local-only and reports configured identity with `sapConnectionVerified: false`; use `adtCoreDiscovery` for SAP/ADT reachability. The profiles also expose `sm21Read` and `analyzeRuntimeErrors` when SAP-side prerequisites are met.
-
-## Compatibility warning
-
-DEV `legacy-full` exposes raw low-level mutation and deletion tools that bypass controlled preview, native confirmation, drift detection, bounded verification, and recovery. The three Skills never fall back to those tools. On QAS/PRD, catalog filtering and dispatch policy both reject mutation regardless of the selected profile.
+`scripts/validate-mcp-contract.mjs` checks the real runtime catalogs, exact task-profile tool sets, schemas, annotations, operation classes, non-DEV filtering, direct forged-call rejection, versions, counts, and byte budgets.
 
 ## Verification boundary
 
-Counts and names are checked by `scripts/validate-mcp-contract.mjs` against the current MCP source. Runtime availability still depends on the installed build, SAP release, ADT discovery, authorization, and optional endpoints. Fake-client and static validation do not prove real SAP endpoint support or write success.
+Runtime child-process validation proves catalog and local authorization behavior without contacting SAP. Live endpoint support and permissions require read-only target-system acceptance. Real ATC, ABAP Unit, source/DDIC/package/RAP writes, debug control, and transport release remain unverified unless separately authorized and recorded.

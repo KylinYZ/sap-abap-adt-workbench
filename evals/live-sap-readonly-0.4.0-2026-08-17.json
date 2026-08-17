@@ -1,0 +1,260 @@
+{
+  "suite": "mcp-0.4.0-live-sap-readonly-acceptance",
+  "generatedAt": "2026-08-17T03:49:47.989Z",
+  "evidenceBoundary": {
+    "sapCalls": "read-only",
+    "savedBusinessRows": false,
+    "savedDumpText": false,
+    "savedSource": false,
+    "mutationToolsCalled": false,
+    "qualityChecksExecuted": false,
+    "debugControlExecuted": false
+  },
+  "status": "passed",
+  "results": [
+    {
+      "alias": "sap-dev",
+      "role": "DEV",
+      "profile": "operations-readonly",
+      "checks": [
+        {
+          "name": "runtimeCatalog",
+          "status": "passed",
+          "evidence": {
+            "toolCount": 40,
+            "expectedToolCount": 40,
+            "mutatingToolCount": 0
+          }
+        },
+        {
+          "name": "inspectSapSystem",
+          "status": "passed",
+          "evidence": {}
+        },
+        {
+          "name": "readRuntimeDumps",
+          "status": "passed",
+          "evidence": {
+            "returnedCount": 0,
+            "feedCount": 0,
+            "truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "alias": "sap-dev",
+      "role": "DEV",
+      "profile": "business-readonly",
+      "checks": [
+        {
+          "name": "runtimeCatalog",
+          "status": "passed",
+          "evidence": {
+            "toolCount": 17,
+            "expectedToolCount": 17,
+            "mutatingToolCount": 0
+          }
+        },
+        {
+          "name": "describeClassicTable",
+          "status": "passed",
+          "evidence": {
+            "tableName": "T000",
+            "columnCount": 17
+          }
+        }
+      ]
+    },
+    {
+      "alias": "sap-dev",
+      "role": "DEV",
+      "profile": "development-workbench",
+      "checks": [
+        {
+          "name": "runtimeCatalog",
+          "status": "passed",
+          "evidence": {
+            "toolCount": 81,
+            "expectedToolCount": 81,
+            "mutatingToolCount": 10
+          }
+        },
+        {
+          "name": "getAbapMemberSource",
+          "status": "passed",
+          "evidence": {
+            "objectType": "FUNCTION_MODULE",
+            "objectName": "RFC_SYSTEM_INFO",
+            "memberName": "RFC_SYSTEM_INFO",
+            "fragmentCount": 1,
+            "fullSourceHash": "6b6607c4d050a747c160259617e34571ec45f52d6ef90104dbe6ef3abf9f917a"
+          }
+        }
+      ]
+    },
+    {
+      "alias": "sap-qas",
+      "role": "QAS",
+      "profile": "operations-readonly",
+      "checks": [
+        {
+          "name": "runtimeCatalog",
+          "status": "passed",
+          "evidence": {
+            "toolCount": 40,
+            "expectedToolCount": 40,
+            "mutatingToolCount": 0
+          }
+        },
+        {
+          "name": "inspectSapSystem",
+          "status": "passed",
+          "evidence": {}
+        },
+        {
+          "name": "readRuntimeDumps",
+          "status": "passed",
+          "evidence": {
+            "returnedCount": 0,
+            "feedCount": 0,
+            "truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "alias": "sap-qas",
+      "role": "QAS",
+      "profile": "business-readonly",
+      "checks": [
+        {
+          "name": "runtimeCatalog",
+          "status": "passed",
+          "evidence": {
+            "toolCount": 17,
+            "expectedToolCount": 17,
+            "mutatingToolCount": 0
+          }
+        },
+        {
+          "name": "describeClassicTable",
+          "status": "passed",
+          "evidence": {
+            "tableName": "T000",
+            "columnCount": 17
+          }
+        }
+      ]
+    },
+    {
+      "alias": "sap-qas",
+      "role": "QAS",
+      "profile": "diagnostic-readonly",
+      "checks": [
+        {
+          "name": "runtimeCatalog",
+          "status": "passed",
+          "evidence": {
+            "toolCount": 98,
+            "expectedToolCount": 98,
+            "mutatingToolCount": 0
+          }
+        },
+        {
+          "name": "getAbapMemberSource",
+          "status": "passed",
+          "evidence": {
+            "objectType": "FUNCTION_MODULE",
+            "objectName": "RFC_SYSTEM_INFO",
+            "memberName": "RFC_SYSTEM_INFO",
+            "fragmentCount": 1,
+            "fullSourceHash": "6b6607c4d050a747c160259617e34571ec45f52d6ef90104dbe6ef3abf9f917a"
+          }
+        }
+      ]
+    },
+    {
+      "alias": "sap-prd",
+      "role": "PRD",
+      "profile": "operations-readonly",
+      "checks": [
+        {
+          "name": "runtimeCatalog",
+          "status": "passed",
+          "evidence": {
+            "toolCount": 40,
+            "expectedToolCount": 40,
+            "mutatingToolCount": 0
+          }
+        },
+        {
+          "name": "inspectSapSystem",
+          "status": "passed",
+          "evidence": {}
+        },
+        {
+          "name": "readRuntimeDumps",
+          "status": "passed",
+          "evidence": {
+            "returnedCount": 0,
+            "feedCount": 0,
+            "truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "alias": "sap-prd",
+      "role": "PRD",
+      "profile": "business-readonly",
+      "checks": [
+        {
+          "name": "runtimeCatalog",
+          "status": "passed",
+          "evidence": {
+            "toolCount": 17,
+            "expectedToolCount": 17,
+            "mutatingToolCount": 0
+          }
+        },
+        {
+          "name": "describeClassicTable",
+          "status": "passed",
+          "evidence": {
+            "tableName": "T000",
+            "columnCount": 17
+          }
+        }
+      ]
+    },
+    {
+      "alias": "sap-prd",
+      "role": "PRD",
+      "profile": "diagnostic-readonly",
+      "checks": [
+        {
+          "name": "runtimeCatalog",
+          "status": "passed",
+          "evidence": {
+            "toolCount": 98,
+            "expectedToolCount": 98,
+            "mutatingToolCount": 0
+          }
+        },
+        {
+          "name": "getAbapMemberSource",
+          "status": "passed",
+          "evidence": {
+            "objectType": "FUNCTION_MODULE",
+            "objectName": "RFC_SYSTEM_INFO",
+            "memberName": "RFC_SYSTEM_INFO",
+            "fragmentCount": 1,
+            "fullSourceHash": "6b6607c4d050a747c160259617e34571ec45f52d6ef90104dbe6ef3abf9f917a"
+          }
+        }
+      ]
+    }
+  ],
+  "failures": []
+}

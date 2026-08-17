@@ -1,6 +1,6 @@
 # Safe source and object workflow
 
-Use this workflow only on `sap-dev` with profile `development` and role `DEV`. QAS/PRD may inspect source but never preview or apply a mutation.
+Use this workflow only on `sap-dev` with profile `development-workbench` and role `DEV`. QAS/PRD may inspect source through their business or operations aliases but never preview or apply a mutation.
 
 ## Modify an existing object
 

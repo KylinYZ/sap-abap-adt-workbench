@@ -21,10 +21,10 @@ Also read `../../references/abap/ddic-cds-and-data-modeling.md` and `../../refer
 
 ## Workflow
 
-1. Ask which environment applies when it is missing; never default to DEV or PRD.
+1. Ask which environment applies when it is missing; never default to DEV or PRD. Use only `sap-dev-business`, `sap-qas-business`, or `sap-prd-business`, each with profile `business-readonly`.
 2. Restate the business question, key identifiers, expected state, relevant time window/timezone, and known upstream/downstream steps.
 3. Build a small evidence map: source event, primary record, status/history, dependent records, interface/job trace, and expected consumer.
-4. If table, field meaning, client dependency, conversion exit, label, object structure, type relationship, or relationship key is uncertain, read DDIC properties/text and object metadata before data.
+4. If a classic table schema is unknown, call `describeClassicTable` first. Use DDIC properties/text and object metadata for field meaning, client dependency, conversion exits, labels, type relationships, and relationship keys; do not query business rows merely to guess a schema.
 5. For a known table and key, prefer `tableContents` with necessary fields and a narrow filter.
 6. For joins, aggregates, existence checks, or cross-table validation, use `runQuery` with one bounded `SELECT` or `WITH` statement.
 7. Validate one hypothesis at a time. Avoid broad table dumps and unrelated personal/sensitive fields.

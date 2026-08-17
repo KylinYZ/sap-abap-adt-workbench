@@ -1,6 +1,6 @@
 # Safe DEV debug workflow
 
-Only `sap-dev` may control debugging. It must use profile `development`, role `DEV`, an allowed host/client, a writable audit path, and a target user in `SAP_MCP_ALLOWED_DEBUG_USERS`. The allow-list accepts multiple comma-separated SAP users; when absent, only the current `SAP_USER` is allowed.
+Only `sap-dev` may control debugging. It must use profile `development-workbench`, role `DEV`, an allowed host/client, a writable audit path, and a target user in `SAP_MCP_ALLOWED_DEBUG_USERS`. The allow-list accepts multiple comma-separated SAP users; when absent, only the current `SAP_USER` is allowed.
 
 ## Prepare and Attach
 

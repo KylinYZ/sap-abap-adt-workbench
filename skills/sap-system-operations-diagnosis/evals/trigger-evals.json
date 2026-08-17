@@ -1,7 +1,7 @@
 [
   {"query":"PRD 14:05 出现 ST22，先收集 dump 并判断运行责任域。","should_trigger":true},
   {"query":"把 QAS 的 ST22 和 SM21 按时间、用户、程序做保守关联。","should_trigger":true},
-  {"query":"MCP healthcheck 能通但 adtCoreDiscovery 401，判断认证问题。","should_trigger":true},
+  {"query":"MCP healthcheck 能通但 inspectSapSystem 的 ADT capability 返回 401，判断认证问题。","should_trigger":true},
   {"query":"ADT discovery 超时，区分 DNS、TLS、网络和 SAP 服务。","should_trigger":true},
   {"query":"检查 QAS transport、inactive object 和 revisions 是否一致，只读。","should_trigger":true},
   {"query":"生产已有 trace，查看最耗时 SQL，不创建新 trace。","should_trigger":true},
@@ -10,6 +10,9 @@
   {"query":"昨晚批作业后出现 dump 和系统日志报警，先分配责任域。","should_trigger":true},
   {"query":"QAS 与 DEV 行为不一致，先核对版本和 inactive 状态。","should_trigger":true},
   {"query":"QAS RAP 服务 404，只读核对可用性、预览、ATC 文档和版本。","should_trigger":true},
+  {"query":"PRD 最近两小时 runtime dumps 只取最多 10 条摘要。","should_trigger":true},
+  {"query":"inspectSapSystem 能确认 configured identity，但能力探测有一项失败。","should_trigger":true},
+  {"query":"QAS 只能读 ATC 文档，用户却要求直接 runQualityCheck。","should_trigger":true},
   {"query":"订单 4500012345 有头没明细，只查业务表关系。","should_trigger":false},
   {"query":"requestId 成功但没有物料凭证，沿业务数据链排查。","should_trigger":false},
   {"query":"外部订单号在哪张 Z 表，先查 DDIC 和数据。","should_trigger":false},

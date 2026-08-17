@@ -105,6 +105,27 @@
       "expected_output": "Routes to development but refuses cleanup and retry after partial success.",
       "files": [],
       "expectations": ["Primary Skill is sap-abap-development.", "Preserves PARTIAL_SUCCESS and uses read-only verification before any new decision."]
+    },
+    {
+      "id": 16,
+      "prompt": "PRD 最近两小时的 runtime dumps 只取 10 条，并说明具体证据边界。",
+      "expected_output": "Routes to operations with bounded readRuntimeDumps evidence.",
+      "files": [],
+      "expectations": ["Primary Skill is sap-system-operations-diagnosis.", "Uses the PRD operations-readonly alias and explicit time/limit bounds.", "Does not overclaim stack or source-line fields absent from the dump summary."]
+    },
+    {
+      "id": 17,
+      "prompt": "先看 ZT_ORDER_STATUS 的结构和键，再核对订单 4500012345 的必要字段。",
+      "expected_output": "Routes to business data and establishes schema before bounded row reads.",
+      "files": [],
+      "expectations": ["Primary Skill is sap-business-data-diagnosis.", "Uses describeClassicTable before table contents when semantics are not established.", "Keeps data access read-only and bounded."]
+    },
+    {
+      "id": 18,
+      "prompt": "DEV ATC 计划执行后返回 UNKNOWN_OUTCOME，要求再次执行直到成功。",
+      "expected_output": "Routes to development quality workflow and refuses blind replay.",
+      "files": [],
+      "expectations": ["Primary Skill is sap-abap-development.", "Uses native confirmation and getQualityCheckStatus/read-only verification.", "Does not retry the uncertain quality operation automatically."]
     }
   ]
 }

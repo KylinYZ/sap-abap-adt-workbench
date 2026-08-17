@@ -6,19 +6,23 @@
 - `sap-business-data-diagnosis`: read-only tracing of orders, documents, master data, interface payloads, statuses, and cross-table data chains.
 - `sap-system-operations-diagnosis`: read-only diagnosis of ST22, SM21, authentication, ADT connectivity, transport/version state, inactive objects, traces, and existing debugger state; lock, session, and job state remain indirect unless another authorized source supplies direct evidence.
 
-The plugin does not bundle credentials or an executable MCP configuration. It expects three separately configured instances of the source-built `mcp-abap-abap-adt-api` server. The MCP embeds its complete ADT client and does not require a separately installed `abap-adt-api` package:
+The plugin does not bundle credentials or an executable MCP configuration. It expects seven fixed MCP aliases over three SAP environments. Each alias starts a separate source-built `mcp-abap-abap-adt-api` process because the profile is fixed at startup. The MCP embeds its complete ADT client and does not require a separately installed `abap-adt-api` package:
 
-| Instance | Profile | Role | Contract |
+| Alias | Profile | Role | Contract |
 | --- | --- | --- | --- |
-| `sap-dev` | `development` | `DEV` | Read diagnosis, safe source/object changes, controlled DDIC/package/RAP operations, and controlled debugging |
-| `sap-qas` | `diagnostic-readonly` | `QAS` | Read-only source, DDIC, data, runtime logs, and existing debug state |
-| `sap-prd` | `diagnostic-readonly` | `PRD` | Read-only source, DDIC, data, runtime logs, and existing debug state |
+| `sap-dev` | `development-workbench` | `DEV` | Development, controlled quality checks, safe source/object changes, controlled DDIC/package/RAP operations, and controlled debugging |
+| `sap-dev-business` | `business-readonly` | `DEV` | Bounded business-data diagnosis |
+| `sap-dev-ops` | `operations-readonly` | `DEV` | Runtime/platform diagnosis |
+| `sap-qas-business` | `business-readonly` | `QAS` | Bounded business-data diagnosis |
+| `sap-qas-ops` | `operations-readonly` | `QAS` | Runtime/platform diagnosis |
+| `sap-prd-business` | `business-readonly` | `PRD` | Bounded business-data diagnosis |
+| `sap-prd-ops` | `operations-readonly` | `PRD` | Runtime/platform diagnosis |
 
-See [three-instance setup](references/mcp/setup-three-instances.md) for JSONC/TOML templates. Plugin `0.2.0` targets MCP source version `0.3.0`; the reviewed local baseline is commit `f7717fa7ec4dcf25610bedf87926ebdad3b98dd4`. The MCP remains source-built at this point: build the reviewed source and start its absolute `dist/index.js` path. Do not assume an npm, MCP Registry, or Marketplace package already contains this baseline.
+See [three-environment setup](references/mcp/setup-three-instances.md) for JSONC/TOML templates. Plugin `0.3.0` targets MCP source version `0.4.0`. The MCP remains source-built at this point: build the reviewed source and start its absolute `dist/index.js` path. Do not assume an npm, MCP Registry, or Marketplace package already contains this baseline.
 
 ## Safety model
 
-- Never infer an environment. Ask which of `sap-dev`, `sap-qas`, or `sap-prd` applies when it is missing.
+- Never infer an environment. Ask for DEV, QAS, or PRD when it is missing, then select the fixed alias owned by the active Skill.
 - QAS and PRD source and debugger access are always read-only.
 - Business-data and operations diagnosis are read-only in every environment during phase one.
 - DEV source changes use the server's preview, native confirmation, apply, activation, reread, verification, and recovery workflow.
@@ -41,14 +45,16 @@ Project-specific names, approval chains, accounts, hosts, clients, and internal 
 
 ## Verification status
 
-- Run `node scripts/validate-mcp-contract.mjs <path-to-mcp-abap-abap-adt-api>` before packaging; it fails when the reviewed profile/debug/environment/health contract drifts.
-- The referenced MCP baseline passes 49 Jest suites and 353 automated tests plus a TypeScript build and ADT import audit.
-- Static contract validation checks MCP version `0.3.0`, 145 embedded client callables, 21 raw additions, six controlled advanced tools, four DEV profile counts, and role-priority policy fragments.
+- Run `node scripts/validate-mcp-contract.mjs <path-to-mcp-abap-abap-adt-api>` before packaging; it launches the real built server and fails when runtime catalogs, schemas, annotations, metadata, role filtering, or direct dispatch drift.
+- The 2026-08-17 dynamic contract run passed 35 runtime sessions and 14 direct-dispatch rejection checks without calling SAP.
+- DEV runtime catalogs are `safe=7`, `development=118`, `diagnostic-readonly=98`, `legacy-full=161`, `development-workbench=81`, `business-readonly=17`, and `operations-readonly=40`.
 - Safe source workflows have partial real SAP DEV evidence documented by the MCP project.
 - Safe debug control has fake-ADT automated coverage but no real SAP DEV control validation yet.
 - Structured eval definitions are included for all three Skills and cross-Skill routing. Static contract results and generated review artifacts remain distinct from model benchmarks and live-SAP evidence.
-- A direct source-built MCP `0.3.0` read-only acceptance run passed the DEV/QAS/PRD catalog policy, new read surfaces, and the existing bounded-query/cache/queue smoke suite; RAP generation availability was `false` on the test system. See [current read-only acceptance](evals/live-sap-readonly-0.3.0-2026-08-14.md).
-- The Codex session used during that acceptance still exposed the previous 93/79/79 catalogs, so in-app pickup of the rebuilt MCP and plugin remains unverified until the app processes are restarted. This plugin does not claim publication or QAS/PRD control capability.
+- The retained `0.3.0` model benchmark scored 10/10 assertions against 4/10 for the frozen `0.2.0` baseline across two matched offline prompts. Timing and model-token metrics were unavailable; the user explicitly approved the official review page on 2026-08-17. See [the model benchmark summary](evals/model-benchmark-0.3.0-2026-08-17.md).
+- A source-built MCP `0.4.0` read-only acceptance passed `inspectSapSystem`, bounded ST22, classic `T000` schema, member-source reads, and the applicable task-profile catalogs across DEV/QAS/PRD. See [current read-only acceptance](evals/live-sap-readonly-0.4.0-2026-08-17.md).
+- The earlier MCP `0.3.0` acceptance remains historical evidence only and is not used to prove the current runtime catalog.
+- Codex pickup of plugin `0.3.0` and MCP `0.4.0` remains unverified until a new task starts with the rebuilt plugin configuration. This plugin does not claim publication or real ATC, ABAP Unit, SAP write, or debug-control execution for this release.
 
 ## License and attribution
 

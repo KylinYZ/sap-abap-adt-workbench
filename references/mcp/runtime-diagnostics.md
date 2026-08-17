@@ -2,7 +2,9 @@
 
 ## ST22 dumps
 
-Use `dumps` as the primary ST22 evidence source. It works independently of the optional SM21 service. Capture the dump ID, timestamp and timezone, user, client, transaction, program/include, source line, exception/runtime-error name, and relevant call stack.
+Use `readRuntimeDumps` as the primary ST22 evidence source. Require an offset-aware `from`/`to` window and a bounded `limit`; never fall back to unbounded `dumps`. It works independently of the optional SM21 service.
+
+The bounded result provides dump ID, author, categories, bounded text/type, available published/updated timestamps, feed counts, and truncation state. Transaction, program/include, source line, exception class, and call stack require another evidence source; do not claim them merely because ST22 normally contains them.
 
 For code-root-cause work, hand the evidence to the development Skill. For environment or ownership triage, keep it in operations until evidence points to source logic or business data.
 
@@ -30,7 +32,7 @@ Operations diagnosis may read listeners, stack, variables, child variables, exis
 
 ## Connectivity and authorization
 
-Start with `healthcheck` only to verify the MCP process and compare its configured host, client, profile, and role with the requested instance. It does not contact SAP. Then use the read-only `adtCoreDiscovery` tool for SAP authentication and ADT reachability. Separate DNS/TLS/network, authentication, SAP client/language, CSRF/session, ADT service discovery, object authorization, SM21 authorization, and response/timeout limits. A successful ADT discovery does not prove object or business authorization.
+Start with `healthcheck` only to verify the MCP process and compare its configured host, client, profile, and role with the requested instance. It does not contact SAP. Then use `inspectSapSystem`, which probes ADT discovery, feeds, and object types independently and may return partial success. Separate DNS/TLS/network, authentication, SAP client/language, CSRF/session, ADT service discovery, object authorization, SM21 authorization, and response/timeout limits. A confirmed capability does not prove object or business authorization.
 
 ## Source and verification
 
