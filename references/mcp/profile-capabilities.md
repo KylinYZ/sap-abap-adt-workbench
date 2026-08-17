@@ -8,11 +8,11 @@ The values below are UTF-8 bytes for `JSON.stringify({ tools })` from a DEV `too
 
 | Profile | Tools | UTF-8 bytes | Purpose |
 | --- | ---: | ---: | --- |
-| `safe` | 7 | 5,305 | Guarded source/object workflow |
-| `development` | 118 | 74,838 | Backward-compatible broad development profile |
-| `diagnostic-readonly` | 98 | 54,835 | Backward-compatible broad diagnosis profile |
-| `legacy-full` | 161 | 97,004 | Expert low-level compatibility; raw writes exist only on DEV |
-| `development-workbench` | 81 | 59,894 | Development Skill, safe debug, controlled advanced work, quality workflow |
+| `safe` | 7 | 5,730 | Guarded source/object workflow |
+| `development` | 118 | 75,263 | Backward-compatible broad development profile |
+| `diagnostic-readonly` | 98 | 55,260 | Backward-compatible broad diagnosis profile |
+| `legacy-full` | 161 | 97,429 | Expert low-level compatibility; raw writes exist only on DEV |
+| `development-workbench` | 81 | 60,319 | Development Skill, safe debug, controlled advanced work, quality workflow |
 | `business-readonly` | 17 | 8,553 | DDIC/schema and bounded business-data evidence |
 | `operations-readonly` | 40 | 26,446 | System capability, ST22/SM21, transports, revisions, existing runtime state |
 
@@ -20,6 +20,7 @@ QAS, PRD, missing, and unknown roles are filtered to local/read-only tools befor
 
 ## High-level reads
 
+- `inspectAbapObject`: returns complete source by default and accepts optional `startLine`/`maxLines` paging for large source. Every page carries the full-source hash and line totals so the Skill can reject gaps or source drift without adding another tool.
 - `readRuntimeDumps`: requires an offset-aware bounded time range, accepts only supported filters, defaults to 20 and caps at 50 summaries, and never falls back to unbounded `dumps`.
 - `describeClassicTable`: generates a zero-row metadata query for one validated classic table name and fails if SAP returns business rows.
 - `inspectSapSystem`: independently captures ADT discovery, feed, and object-type capability as `CONFIRMED`, `UNAVAILABLE`, or `FAILED`; configured identity is not connection proof.

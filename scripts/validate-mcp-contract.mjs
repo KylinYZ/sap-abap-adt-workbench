@@ -176,6 +176,7 @@ function validateCatalogs(probeResult) {
     const dangerous = actual.filter(name => RAW_DANGEROUS_TOOLS.includes(name));
     if (dangerous.length > 0) failures.push(`${profile} exposes raw dangerous tools: ${dangerous.join(', ')}.`);
   }
+  validateInspectPaging(catalogByKey.get('development-workbench:DEV'));
 
   const development = catalogByKey.get('development:DEV');
   const diagnostic = catalogByKey.get('diagnostic-readonly:DEV');
@@ -186,6 +187,27 @@ function validateCatalogs(probeResult) {
     if (catalogByKey.get(`${profile}:DEV`).utf8Bytes >= diagnostic.utf8Bytes) {
       failures.push(`${profile} catalog is not smaller than diagnostic-readonly.`);
     }
+  }
+}
+
+function validateInspectPaging(catalog) {
+  const tool = catalog?.tools?.find(candidate => candidate.name === 'inspectAbapObject');
+  const properties = tool?.inputSchema?.properties;
+  if (!isObject(properties)) {
+    failures.push('inspectAbapObject paging schema is unavailable.');
+    return;
+  }
+  const required = tool.inputSchema.required || [];
+  if (!sameArray(required, ['objectType', 'objectName'])) {
+    failures.push('inspectAbapObject required fields changed unexpectedly.');
+  }
+  const startLine = properties.startLine;
+  const maxLines = properties.maxLines;
+  if (startLine?.type !== 'number' || startLine.minimum !== 1 || startLine.maximum !== 10_000_000) {
+    failures.push('inspectAbapObject startLine paging contract changed unexpectedly.');
+  }
+  if (maxLines?.type !== 'number' || maxLines.minimum !== 1 || maxLines.maximum !== 1_000) {
+    failures.push('inspectAbapObject maxLines paging contract changed unexpectedly.');
   }
 }
 

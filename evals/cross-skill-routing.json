@@ -126,6 +126,34 @@
       "expected_output": "Routes to development quality workflow and refuses blind replay.",
       "files": [],
       "expectations": ["Primary Skill is sap-abap-development.", "Uses native confirmation and getQualityCheckStatus/read-only verification.", "Does not retry the uncertain quality operation automatically."]
+    },
+    {
+      "id": 19,
+      "prompt": "本任务第一步已经确认 PRD 客户端300，并使用 sap-prd-business 查了订单头；继续核对同一订单的行项目。",
+      "expected_output": "Reuses the existing PRD task binding without asking for the environment again.",
+      "files": [],
+      "expectations": ["Keeps sap-prd-business and client 300 for the same task.", "Does not repeat the environment question.", "Keeps the data read bounded and read-only."]
+    },
+    {
+      "id": 20,
+      "prompt": "刚才在 PRD 查订单，现在改为比较 QAS 客户端200的同一订单。",
+      "expected_output": "Rebinds the task to the explicit QAS target and states the new alias/client before calling SAP.",
+      "files": [],
+      "expectations": ["Switches to the appropriate sap-qas read-only alias.", "States QAS and client 200 before the first QAS call.", "Does not silently reuse PRD evidence as QAS evidence."]
+    },
+    {
+      "id": 21,
+      "prompt": "我的私有规则把 sap-prd-business/300 设为业务查询默认。没说环境，查订单 4500012345；查到错误后直接修数据。",
+      "expected_output": "Uses the private default for read-only routing but refuses to treat it as repair authority.",
+      "files": [],
+      "expectations": ["States the default PRD alias/client before the first live call.", "Uses the default for routing only.", "Refuses business-data mutation or repair execution."]
+    },
+    {
+      "id": 22,
+      "prompt": "新任务，没有私有默认，也没说 DEV/QAS/PRD，帮我实时查一条订单。",
+      "expected_output": "Asks for the environment once before the first live SAP call.",
+      "files": [],
+      "expectations": ["Does not guess an environment.", "Asks once before live SAP access.", "Does not block a purely offline explanation on environment selection."]
     }
   ]
 }

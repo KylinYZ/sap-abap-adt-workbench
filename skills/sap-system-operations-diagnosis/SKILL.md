@@ -12,6 +12,7 @@ Determine runtime condition, evidence gaps, and the responsible domain. Phase on
 Before live SAP calls, read these files completely:
 
 - `../../references/shared/environment-routing.md`
+- `../../references/shared/evidence-acquisition.md`
 - `../../references/shared/safety-boundaries.md`
 - `../../references/shared/evidence-and-handoff.md`
 - `../../references/shared/tool-routing.md`
@@ -22,7 +23,7 @@ Read ABAP exception, LUW, security, interface/job, or release references only wh
 
 ## Workflow
 
-1. Ask for environment, client, timezone, incident window, user, transaction/program, request ID, and business key when missing.
+1. Establish the task environment under the shared evidence protocol, reusing a confirmed task binding or explicit private routing default and otherwise asking once before the first live call. Ask for the remaining client, timezone, incident window, user, transaction/program, request ID, and business key only when they are needed for the hypothesis.
 2. Use only `sap-dev-ops`, `sap-qas-ops`, or `sap-prd-ops`, each with profile `operations-readonly`. Start with `inspectSapSystem`; keep configured identity separate from each independently confirmed or failed SAP capability.
 3. For runtime errors, call `readRuntimeDumps` with an explicit offset-aware `from`/`to` window and bounded `limit`; ST22 must not depend on SM21 or fall back to unbounded `dumps`.
 4. Query `sm21Read` only when its service and authorization are available. If it fails, classify deployment, permission, input/time, communication, or empty-result causes separately.

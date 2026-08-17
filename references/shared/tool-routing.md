@@ -14,7 +14,7 @@ A transaction code does not determine ownership. ST22 may begin in operations an
 
 ### Development
 
-- Use `sap-dev` with `development-workbench`. Start with `inspectAbapObject`, object search/structure elements, type hierarchy, enhancements, references, and source. Use `getAbapMemberSource` for focused reading only; full `inspectAbapObject` source remains the write baseline.
+- Use `sap-dev` with `development-workbench`. Start with `inspectAbapObject`, object search/structure elements, type hierarchy, enhancements, references, and source. Page large `inspectAbapObject` results and verify stable hash plus complete line coverage. Use `getAbapMemberSource` for focused reading only; complete `inspectAbapObject` source remains the write baseline.
 - Add DDIC, bounded data reads, SM21, or existing debugger state only when they answer a concrete hypothesis.
 - Modify source only through the seven safe source/object tools.
 - Modify DDIC/text, migrate packages, or generate/publish RAP only through the three controlled preview/apply pairs.
@@ -24,7 +24,7 @@ A transaction code does not determine ownership. ST22 may begin in operations an
 ### Business data
 
 - Use the selected `sap-*-business` instance with `business-readonly`.
-- Use `describeClassicTable` before data when a classic table schema is unknown.
+- Use `describeClassicTable` or equivalent current-system DDIC evidence before the task first queries each classic table; verify every field the query will use.
 - Use `tableContents` for a known table and key.
 - Use `runQuery` for bounded joins, aggregates, or cross-table validation.
 - Read DDIC properties/text and object structure before data when field meaning, client dependency, conversion exits, labels, or relationship keys are uncertain.

@@ -12,6 +12,7 @@ Solve the source-code or ABAP-object problem. Do not treat every SAP symptom as 
 Before any live SAP call, read these files completely:
 
 - `../../references/shared/environment-routing.md`
+- `../../references/shared/evidence-acquisition.md`
 - `../../references/shared/safety-boundaries.md`
 - `../../references/shared/evidence-and-handoff.md`
 - `../../references/shared/tool-routing.md`
@@ -32,7 +33,7 @@ Read only the ABAP and MCP topic files needed for the request. Use the map below
 ### Live read-only diagnosis
 
 1. Use only `sap-dev` with profile `development-workbench`. Ask for an operations or business-data handoff when the required evidence exists only in QAS/PRD; do not switch this Skill to another instance.
-2. Start with object inspection, structure elements, type hierarchy, enhancements, references, and source. Use `getAbapMemberSource` for a focused class member or function module, but use `inspectAbapObject` and complete source for every write baseline.
+2. Start with object inspection, structure elements, type hierarchy, enhancements, references, and source. Page large `inspectAbapObject` results under the shared evidence protocol and require stable hash plus complete line coverage. Use `getAbapMemberSource` for a focused class member or function module, but use complete `inspectAbapObject` source for every write baseline.
 3. Add DDIC properties/text, ATC documentation, package preview, RAP availability/validation/preview, bounded data, SM21, inactive-object, revision, or existing debug-state reads only for a concrete hypothesis.
 4. Separate dump symptom, failing source branch, triggering input/state, and root cause.
 5. Mark conclusions with the shared evidence level.
@@ -46,7 +47,7 @@ Read `../../references/mcp/safe-source-workflow.md` completely. Then:
 Enter this workflow only when the user explicitly asks to apply, create, or change a source object in DEV. Review, diagnosis, explanation, and requests for a proposal or diff authorize only read-only inspection and a proposed change.
 
 1. Confirm the explicit apply/create/change request, `sap-dev`, profile `development-workbench`, role `DEV`, object, package/namespace, and transport scope.
-2. Read the complete active source.
+2. Read the complete active source. For large objects, assemble contiguous `inspectAbapObject` pages only after every page reports the same full-source hash and the final page closes the advertised line range.
 3. Make the smallest complete-source change.
 4. Preview and review the full diff and syntax result.
 5. Call the apply tool so the server obtains the one native confirmation; do not add a second chat-confirmation ritual.

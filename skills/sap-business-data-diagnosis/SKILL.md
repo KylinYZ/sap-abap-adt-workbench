@@ -12,6 +12,7 @@ Explain the record and its data lineage. Phase one is read-only in DEV, QAS, and
 Before live SAP calls, read these files completely:
 
 - `../../references/shared/environment-routing.md`
+- `../../references/shared/evidence-acquisition.md`
 - `../../references/shared/safety-boundaries.md`
 - `../../references/shared/evidence-and-handoff.md`
 - `../../references/shared/tool-routing.md`
@@ -21,10 +22,10 @@ Also read `../../references/abap/ddic-cds-and-data-modeling.md` and `../../refer
 
 ## Workflow
 
-1. Ask which environment applies when it is missing; never default to DEV or PRD. Use only `sap-dev-business`, `sap-qas-business`, or `sap-prd-business`, each with profile `business-readonly`.
+1. Establish the task environment under the shared evidence protocol. Reuse a confirmed task binding or an explicit private routing default; otherwise ask once before the first live call. Use only `sap-dev-business`, `sap-qas-business`, or `sap-prd-business`, each with profile `business-readonly`.
 2. Restate the business question, key identifiers, expected state, relevant time window/timezone, and known upstream/downstream steps.
 3. Build a small evidence map: source event, primary record, status/history, dependent records, interface/job trace, and expected consumer.
-4. If a classic table schema is unknown, call `describeClassicTable` first. Use DDIC properties/text and object metadata for field meaning, client dependency, conversion exits, labels, type relationships, and relationship keys; do not query business rows merely to guess a schema.
+4. Before the task first queries each classic table, call `describeClassicTable` or obtain equivalent current-system DDIC evidence. Verify every field used by the planned query; reuse it only for the same task/alias/host/client/table and invalidate it on context change or field errors. Use DDIC properties/text and object metadata for field meaning, client dependency, conversion exits, labels, type relationships, and relationship keys; do not query business rows merely to guess a schema.
 5. For a known table and key, prefer `tableContents` with necessary fields and a narrow filter.
 6. For joins, aggregates, existence checks, or cross-table validation, use `runQuery` with one bounded `SELECT` or `WITH` statement.
 7. Validate one hypothesis at a time. Avoid broad table dumps and unrelated personal/sensitive fields.

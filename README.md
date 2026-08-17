@@ -22,7 +22,7 @@ See [three-environment setup](references/mcp/setup-three-instances.md) for JSONC
 
 ## Safety model
 
-- Never infer an environment. Ask for DEV, QAS, or PRD when it is missing, then select the fixed alias owned by the active Skill.
+- Bind the environment once per task: prefer the current explicit target, then the confirmed task binding, then an explicit private routing default; otherwise ask once before the first live SAP call. Revalidate on context switches and before controlled DEV actions.
 - QAS and PRD source and debugger access are always read-only.
 - Business-data and operations diagnosis are read-only in every environment during phase one.
 - DEV source changes use the server's preview, native confirmation, apply, activation, reread, verification, and recovery workflow.
@@ -33,6 +33,9 @@ See [three-environment setup](references/mcp/setup-three-instances.md) for JSONC
 - Timeout or connection uncertainty after a mutating request can produce `UNKNOWN_OUTCOME`; verify current state read-only and never replay blindly.
 
 ## Knowledge and evidence
+
+- Large ABAP source is paged with a stable full-source hash and contiguous line coverage before it is treated as complete or used as a write baseline.
+- Classic-table queries establish current-system DDIC/schema evidence before first use; verified schema may be reused only within the same task, alias, host, client, table, and covered field set.
 
 Detailed rules live under `references/`. They distinguish:
 

@@ -23,11 +23,13 @@ targets for the Workbench Skills.
 
 ## Selection workflow
 
-1. If the user did not identify an environment, ask before calling SAP.
-2. State the selected instance and client before the first call.
-3. Inspect the available tool names before relying on a capability.
-4. Stop if the profile or role does not match the table above.
-5. Never silently fall back to another alias, a broad profile, or `legacy-full`.
+1. Prefer the environment/client/alias explicit in the current request.
+2. Otherwise reuse the environment binding already confirmed in the current task.
+3. Otherwise use an explicit private local default for routing only; if none exists, ask once before the first live SAP call.
+4. State the selected instance and client before the first call, then reuse them until the task context changes.
+5. Inspect the available tool names before relying on a capability and stop if profile or role does not match the table above.
+6. Re-establish the binding after an environment/client switch, cross-environment comparison, Skill handoff, MCP identity mismatch, or before a DEV controlled action.
+7. Never silently fall back to another alias, a broad profile, or `legacy-full`.
 
 If `sap-dev` lacks the facade required by the task, continue only with the
 appropriate read-only alias and report the configuration gap. Development

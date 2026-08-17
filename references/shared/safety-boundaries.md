@@ -19,7 +19,7 @@ Business-data diagnosis and operations diagnosis remain read-only in every envir
 
 - Use one bounded `SELECT` or `WITH` statement only.
 - Select necessary fields, include discriminating predicates, and set an explicit row limit.
-- Resolve unknown fields and keys through DDIC before querying data.
+- Resolve every classic table and query field through current-environment DDIC before its first use in the task. Reuse only within the same task/alias/host/client/table and invalidate on context change or field errors.
 - Treat an empty result as “no rows under this query and context,” not proof that the record never existed.
 - Do not retrieve secrets, unnecessary personal data, or full large payloads. Prefer counts, hashes, identifiers, and narrow projections.
 
