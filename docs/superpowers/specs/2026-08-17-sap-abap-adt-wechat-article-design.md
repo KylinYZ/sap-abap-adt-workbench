@@ -116,10 +116,10 @@
 
 ## 7. 当前事实与诚实边界
 
-文章以 2026 年 8 月 17 日当前工作区为事实基线，并明确以下边界：
+文章以 2026 年 8 月 18 日当前工作区为事实基线，并明确以下边界：
 
 - Workbench 当前版本为 `0.3.0`，目标 MCP 源码版本为 `0.4.0`。
-- MCP 当前仍以源码构建和绝对 `dist/index.js` 路径启动为主，`@kylinyz/mcp-abap-abap-adt-api` 尚未正式发布到 npm 或 MCP Registry。
+- MCP `0.4.0` 已以 `@kylinyz/mcp-abap-abap-adt-api` 发布到 npm；文章应推荐固定版本的 scoped 包名，并将源码构建保留为本地开发与契约验证路径。MCP Registry 状态另行核验。
 - 当前 Profile 目录为 `safe=7`、`development=118`、`diagnostic-readonly=98`、`legacy-full=161`、`development-workbench=81`、`business-readonly=17`、`operations-readonly=40`。
 - 四个高层只读能力和适用的任务 Profile 已有 DEV、QAS、PRD 只读验收证据。
 - `PROGRAM`、`INCLUDE`、`CLASS`、`FUNCTION_MODULE` 的安全源码成功流程已有真实 SAP DEV 验证记录。

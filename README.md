@@ -6,7 +6,7 @@
 - `sap-business-data-diagnosis`: read-only tracing of orders, documents, master data, interface payloads, statuses, and cross-table data chains.
 - `sap-system-operations-diagnosis`: read-only diagnosis of ST22, SM21, authentication, ADT connectivity, transport/version state, inactive objects, traces, and existing debugger state; lock, session, and job state remain indirect unless another authorized source supplies direct evidence.
 
-The plugin does not bundle credentials or an executable MCP configuration. It expects seven fixed MCP aliases over three SAP environments. Each alias starts a separate source-built `mcp-abap-abap-adt-api` process because the profile is fixed at startup. The MCP embeds its complete ADT client and does not require a separately installed `abap-adt-api` package:
+The plugin does not bundle credentials or an executable MCP configuration. It expects seven fixed MCP aliases over three SAP environments. Each alias starts a separate `@kylinyz/mcp-abap-abap-adt-api` process because the profile is fixed at startup. The MCP embeds its complete ADT client and does not require a separately installed `abap-adt-api` package:
 
 | Alias | Profile | Role | Contract |
 | --- | --- | --- | --- |
@@ -18,7 +18,7 @@ The plugin does not bundle credentials or an executable MCP configuration. It ex
 | `sap-prd-business` | `business-readonly` | `PRD` | Bounded business-data diagnosis |
 | `sap-prd-ops` | `operations-readonly` | `PRD` | Runtime/platform diagnosis |
 
-See [three-environment setup](references/mcp/setup-three-instances.md) for JSONC/TOML templates. Plugin `0.3.0` targets MCP source version `0.4.0`. The MCP remains source-built at this point: build the reviewed source and start its absolute `dist/index.js` path. Do not assume an npm, MCP Registry, or Marketplace package already contains this baseline.
+See [three-environment setup](references/mcp/setup-three-instances.md) for JSONC/TOML templates. Plugin `0.3.0` targets MCP `0.4.0`, published on npm as `@kylinyz/mcp-abap-abap-adt-api`. Use a pinned npm version for normal runtime; use the reviewed source build and absolute `dist/index.js` path for local development and contract validation. MCP Registry and Marketplace availability remain separate from npm publication.
 
 ## Safety model
 
@@ -57,7 +57,7 @@ Project-specific names, approval chains, accounts, hosts, clients, and internal 
 - The retained `0.3.0` model benchmark scored 10/10 assertions against 4/10 for the frozen `0.2.0` baseline across two matched offline prompts. Timing and model-token metrics were unavailable; the user explicitly approved the official review page on 2026-08-17. See [the model benchmark summary](evals/model-benchmark-0.3.0-2026-08-17.md).
 - A source-built MCP `0.4.0` read-only acceptance passed `inspectSapSystem`, bounded ST22, classic `T000` schema, member-source reads, and the applicable task-profile catalogs across DEV/QAS/PRD. See [current read-only acceptance](evals/live-sap-readonly-0.4.0-2026-08-17.md).
 - The earlier MCP `0.3.0` acceptance remains historical evidence only and is not used to prove the current runtime catalog.
-- Codex pickup of plugin `0.3.0` and MCP `0.4.0` remains unverified until a new task starts with the rebuilt plugin configuration. This plugin does not claim publication or real ATC, ABAP Unit, SAP write, or debug-control execution for this release.
+- Codex pickup of plugin `0.3.0` and the published MCP `0.4.0` remains unverified until a new task starts with the rebuilt plugin configuration. This plugin does not claim real ATC, ABAP Unit, SAP write, or debug-control execution for this release.
 
 ## License and attribution
 

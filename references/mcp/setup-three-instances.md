@@ -12,9 +12,15 @@ Do not reuse one process and try to change its profile during a Skill run. The c
 
 The plugin does not ship `.mcp.json` because executable paths and credentials are installation-specific. Set a distinct absolute `SAP_MCP_ENV_FILE` for each process. That variable selects the dotenv file before loading, so do not define it inside the selected file.
 
-## Source baseline
+## Runtime baseline
 
-Use the reviewed source-built MCP `0.4.0`. It is not assumed to be published to npm or the MCP Registry.
+MCP `0.4.0` is published on npm as `@kylinyz/mcp-abap-abap-adt-api`. For normal runtime, pin the published version:
+
+```powershell
+npx -y @kylinyz/mcp-abap-abap-adt-api@0.4.0
+```
+
+For local development or contract validation, build the reviewed source and validate the resulting `dist/index.js`:
 
 ```powershell
 Set-Location D:\path\to\mcp-abap-abap-adt-api
@@ -25,7 +31,7 @@ npm run build
 node D:\path\to\sap-abap-adt-workbench\scripts\validate-mcp-contract.mjs .
 ```
 
-Stop if `package.json`, `server.json`, the built server metadata, or Workbench validation does not match `0.4.0`.
+Stop if the pinned npm version, `package.json`, `server.json`, built server metadata, or Workbench validation does not match `0.4.0`.
 
 ## Environment files
 
@@ -71,6 +77,21 @@ Never configure a QAS/PRD role as `DEV`. Missing and unknown roles are also serv
 
 ## Codex TOML pattern
 
+For the published package, point each alias at `npx.cmd` with the pinned scoped package. Keep a distinct environment file per alias:
+
+```toml
+[mcp_servers.sap-dev]
+enabled = true
+startup_timeout_sec = 120
+command = 'C:\path\to\npx.cmd'
+args = ['-y', '@kylinyz/mcp-abap-abap-adt-api@0.4.0']
+
+[mcp_servers.sap-dev.env]
+SAP_MCP_ENV_FILE = 'D:\sap-mcp-config\sap-dev.env'
+```
+
+Repeat the block for all seven aliases. The source-built equivalent is:
+
 ```toml
 [mcp_servers.sap-dev]
 enabled = true
@@ -110,18 +131,18 @@ This is documentation JSONC, not a directly executable plugin file.
 {
   "mcpServers": {
     "sap-dev": {
-      "command": "C:\\path\\to\\node.exe",
-      "args": ["D:\\path\\to\\mcp-abap-abap-adt-api\\dist\\index.js"],
+      "command": "C:\\path\\to\\npx.cmd",
+      "args": ["-y", "@kylinyz/mcp-abap-abap-adt-api@0.4.0"],
       "env": { "SAP_MCP_ENV_FILE": "D:\\sap-mcp-config\\sap-dev.env" }
     },
     "sap-qas-business": {
-      "command": "C:\\path\\to\\node.exe",
-      "args": ["D:\\path\\to\\mcp-abap-abap-adt-api\\dist\\index.js"],
+      "command": "C:\\path\\to\\npx.cmd",
+      "args": ["-y", "@kylinyz/mcp-abap-abap-adt-api@0.4.0"],
       "env": { "SAP_MCP_ENV_FILE": "D:\\sap-mcp-config\\sap-qas-business.env" }
     },
     "sap-qas-ops": {
-      "command": "C:\\path\\to\\node.exe",
-      "args": ["D:\\path\\to\\mcp-abap-abap-adt-api\\dist\\index.js"],
+      "command": "C:\\path\\to\\npx.cmd",
+      "args": ["-y", "@kylinyz/mcp-abap-abap-adt-api@0.4.0"],
       "env": { "SAP_MCP_ENV_FILE": "D:\\sap-mcp-config\\sap-qas-ops.env" }
     }
   }
@@ -130,8 +151,8 @@ This is documentation JSONC, not a directly executable plugin file.
 
 ## Preflight
 
-1. Build the MCP and use an absolute `dist/index.js` path.
-2. Restart the MCP client after source, build, environment, manifest, or client configuration changes.
+1. Pin npm runtime to `@kylinyz/mcp-abap-abap-adt-api@0.4.0`, or build the reviewed source and use an absolute `dist/index.js` path.
+2. Restart the MCP client after package version, source, build, environment, manifest, or client configuration changes.
 3. Run the dynamic Workbench validator. It starts 35 isolated runtime sessions and checks schemas, annotations, operation classes, role filtering, and direct dispatch rejection.
 4. Call `healthcheck` and compare configured host, client, profile, and role. This is local process identity only.
 5. Call `inspectSapSystem` to collect independent ADT discovery, feed, and object-type capability evidence. Partial success is valid evidence; do not infer a system release when SAP did not return one.
