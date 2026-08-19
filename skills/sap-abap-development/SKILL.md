@@ -33,7 +33,7 @@ Read only the ABAP and MCP topic files needed for the request. Use the map below
 ### Live read-only diagnosis
 
 1. Use only `sap-dev` with profile `development-workbench`. Ask for an operations or business-data handoff when the required evidence exists only in QAS/PRD; do not switch this Skill to another instance.
-2. Start with object inspection, structure elements, type hierarchy, enhancements, references, and source. Page large `inspectAbapObject` results under the shared evidence protocol and require stable hash plus complete line coverage. Use `getAbapMemberSource` for a focused class member or function module, but use complete `inspectAbapObject` source for every write baseline.
+2. Start with object inspection, structure elements, type hierarchy, enhancements, references, and source. Page large `inspectAbapObject` results under the shared evidence protocol and require stable hash plus complete line coverage. Use `getObjectSource` only when SAP has already returned the exact ADT source URL, and use `getAbapMemberSource` for a focused class member or function module; complete `inspectAbapObject` source remains mandatory for every write baseline.
 3. Add DDIC properties/text, ATC documentation, package preview, RAP availability/validation/preview, bounded data, SM21, inactive-object, revision, or existing debug-state reads only for a concrete hypothesis.
 4. Separate dump symptom, failing source branch, triggering input/state, and root cause.
 5. Mark conclusions with the shared evidence level.

@@ -14,7 +14,7 @@ A transaction code does not determine ownership. ST22 may begin in operations an
 
 ### Development
 
-- Use `sap-dev` with `development-workbench`. Start with `inspectAbapObject`, object search/structure elements, type hierarchy, enhancements, references, and source. Page large `inspectAbapObject` results and verify stable hash plus complete line coverage. Use `getAbapMemberSource` for focused reading only; complete `inspectAbapObject` source remains the write baseline.
+- Use `sap-dev` with `development-workbench`. Start with `inspectAbapObject`, object search/structure elements, type hierarchy, enhancements, references, and source. Page large `inspectAbapObject` results and verify stable hash plus complete line coverage. Use `getObjectSource` only with an exact SAP-returned ADT source URL and `getAbapMemberSource` for focused reading; complete `inspectAbapObject` source remains the write baseline.
 - Add DDIC, bounded data reads, SM21, or existing debugger state only when they answer a concrete hypothesis.
 - Modify source only through the seven safe source/object tools.
 - Modify DDIC/text, migrate packages, or generate/publish RAP only through the three controlled preview/apply pairs.

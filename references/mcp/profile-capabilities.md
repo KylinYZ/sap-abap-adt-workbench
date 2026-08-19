@@ -1,6 +1,6 @@
 # MCP profile capabilities
 
-Baseline: source-built MCP `0.4.0`, validated 2026-08-17 from the real built `dist/index.js`. The MCP embeds its ADT client and does not depend on an installed `abap-adt-api` package.
+Baseline: source-built MCP `0.4.0`, validated 2026-08-18 from the real built `dist/index.js`. The MCP embeds its ADT client and does not depend on an installed `abap-adt-api` package.
 
 ## Runtime catalogs
 
@@ -9,10 +9,10 @@ The values below are UTF-8 bytes for `JSON.stringify({ tools })` from a DEV `too
 | Profile | Tools | UTF-8 bytes | Purpose |
 | --- | ---: | ---: | --- |
 | `safe` | 7 | 5,730 | Guarded source/object workflow |
-| `development` | 118 | 75,263 | Backward-compatible broad development profile |
-| `diagnostic-readonly` | 98 | 55,260 | Backward-compatible broad diagnosis profile |
+| `development` | 119 | 76,077 | Backward-compatible broad development profile |
+| `diagnostic-readonly` | 99 | 56,074 | Backward-compatible broad diagnosis profile |
 | `legacy-full` | 161 | 97,429 | Expert low-level compatibility; raw writes exist only on DEV |
-| `development-workbench` | 81 | 60,319 | Development Skill, safe debug, controlled advanced work, quality workflow |
+| `development-workbench` | 82 | 61,133 | Development Skill, safe debug, controlled advanced work, quality workflow |
 | `business-readonly` | 17 | 8,553 | DDIC/schema and bounded business-data evidence |
 | `operations-readonly` | 40 | 26,446 | System capability, ST22/SM21, transports, revisions, existing runtime state |
 
@@ -21,6 +21,7 @@ QAS, PRD, missing, and unknown roles are filtered to local/read-only tools befor
 ## High-level reads
 
 - `inspectAbapObject`: returns complete source by default and accepts optional `startLine`/`maxLines` paging for large source. Every page carries the full-source hash and line totals so the Skill can reject gaps or source drift without adding another tool.
+- `getObjectSource`: reads an exact SAP-returned ADT source URL in development and diagnostic profiles. It is focused read evidence and never replaces the complete `inspectAbapObject` write baseline.
 - `readRuntimeDumps`: requires an offset-aware bounded time range, accepts only supported filters, defaults to 20 and caps at 50 summaries, and never falls back to unbounded `dumps`.
 - `describeClassicTable`: generates a zero-row metadata query for one validated classic table name and fails if SAP returns business rows.
 - `inspectSapSystem`: independently captures ADT discovery, feed, and object-type capability as `CONFIRMED`, `UNAVAILABLE`, or `FAILED`; configured identity is not connection proof.
@@ -58,4 +59,4 @@ Every listed tool publishes:
 
 ## Verification boundary
 
-Runtime child-process validation proves catalog and local authorization behavior without contacting SAP. Live endpoint support and permissions require read-only target-system acceptance. Real ATC, ABAP Unit, source/DDIC/package/RAP writes, debug control, and transport release remain unverified unless separately authorized and recorded.
+Runtime child-process validation proves catalog and local authorization behavior without contacting SAP. The 2026-08-18 contract run passed 35 runtime sessions and 14 direct-dispatch checks. Live endpoint support and permissions require read-only target-system acceptance. Real ATC, ABAP Unit, source/DDIC/package/RAP writes, debug control, and transport release remain unverified unless separately authorized and recorded.

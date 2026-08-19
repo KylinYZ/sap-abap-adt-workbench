@@ -14,6 +14,8 @@ Use this workflow only on `sap-dev` with profile `development-workbench` and rol
 
 The apply workflow rereads the source for drift, locks, writes, rechecks syntax, unlocks, activates, and rereads the active source. Exact content or line-ending normalization may pass. A function module may additionally pass the narrowly defined signature-separator normalization. Any other character difference fails verification and enters recovery.
 
+`getObjectSource` may read an exact SAP-returned ADT source URL for focused development diagnosis, including function-group includes. It never replaces `inspectAbapObject` as the complete, identity-checked write baseline.
+
 ## Create supported objects
 
 Use `previewAbapObjectCreation`, `applyAbapObjectCreation`, and `getAbapObjectCreationStatus` for:

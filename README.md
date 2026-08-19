@@ -49,8 +49,8 @@ Project-specific names, approval chains, accounts, hosts, clients, and internal 
 ## Verification status
 
 - Run `node scripts/validate-mcp-contract.mjs <path-to-mcp-abap-abap-adt-api>` before packaging; it launches the real built server and fails when runtime catalogs, schemas, annotations, metadata, role filtering, or direct dispatch drift.
-- The 2026-08-17 dynamic contract run passed 35 runtime sessions and 14 direct-dispatch rejection checks without calling SAP.
-- DEV runtime catalogs are `safe=7`, `development=118`, `diagnostic-readonly=98`, `legacy-full=161`, `development-workbench=81`, `business-readonly=17`, and `operations-readonly=40`.
+- The 2026-08-18 dynamic contract run passed 35 runtime sessions and 14 direct-dispatch rejection checks without calling SAP.
+- DEV runtime catalogs are `safe=7`, `development=119`, `diagnostic-readonly=99`, `legacy-full=161`, `development-workbench=82`, `business-readonly=17`, and `operations-readonly=40`.
 - Safe source workflows have partial real SAP DEV evidence documented by the MCP project.
 - Safe debug control has fake-ADT automated coverage but no real SAP DEV control validation yet.
 - Structured eval definitions are included for all three Skills and cross-Skill routing. Static contract results and generated review artifacts remain distinct from model benchmarks and live-SAP evidence.

@@ -8,19 +8,19 @@ const MCP_VERSION = '0.4.0';
 const WORKBENCH_VERSION = '0.3.0';
 const DEV_COUNTS = {
   safe: 7,
-  development: 118,
-  'diagnostic-readonly': 98,
+  development: 119,
+  'diagnostic-readonly': 99,
   'legacy-full': 161,
-  'development-workbench': 81,
+  'development-workbench': 82,
   'business-readonly': 17,
   'operations-readonly': 40
 };
 const NON_DEV_COUNTS = {
   safe: 5,
-  development: 106,
-  'diagnostic-readonly': 98,
+  development: 107,
+  'diagnostic-readonly': 99,
   'legacy-full': 103,
-  'development-workbench': 67,
+  'development-workbench': 68,
   'business-readonly': 17,
   'operations-readonly': 40
 };
@@ -37,7 +37,7 @@ const TASK_PROFILE_TOOLS = {
     'objectStructure', 'objectStructureElements', 'searchObject', 'findObjectPath', 'objectTypes',
     'classIncludes', 'classComponents', 'syntaxCheckCode', 'syntaxCheckCdsUrl', 'findDefinition',
     'usageReferences', 'usageReferenceSnippets', 'fragmentMappings', 'typeHierarchy', 'objectEnhancements',
-    'inactiveObjects', 'mainPrograms', 'annotationDefinitions', 'ddicElement', 'ddicRepositoryAccess',
+    'getObjectSource', 'inactiveObjects', 'mainPrograms', 'annotationDefinitions', 'ddicElement', 'ddicRepositoryAccess',
     'packageSearchHelp', 'getDomainProperties', 'getDataElementProperties', 'getTextElements', 'bindingDetails',
     'tableContents', 'runQuery', 'debuggerListeners', 'debuggerStackTrace', 'debuggerVariables',
     'debuggerChildVariables', 'atcCustomizing', 'atcCheckVariant', 'atcWorklists', 'atcDocumentation',
